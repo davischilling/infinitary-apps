@@ -109,11 +109,10 @@ class PanelFilesJourney : TalkJourney() {
         requireVisible(By.res("panel-card-phone-reports-shelf"), "the shelf card on Home", 20_000)
         requireWordsOnPage("Show $name", "The shelf card draws its Show", 60_000)
         // Android makes the window again for a new appearance, which ends a read in progress, so both are taken first.
-        for (round in 1..6) {
-            android.util.Log.i("DiagPanel", "journey round $round")
-            appearances("panel-card-file", By.res("panel-card-phone-reports-shelf"), "the shelf card")
-            requireWordsOnPage("Show $name", "The shelf card draws its Show again, round $round", 60_000)
-        }
+        diagKill("A single kill")
+        diagKill("B double kill, 300 ms apart", again = 300)
+        diagKill("C kill during night yes", night = true)
+        throw AssertionError("diag: panel experiments ended")
         home("hold-card-action", body = """{"channel":"inf:plugins:kept-file","from":1048576}""")
         pressPage("Show $name")
         home("card-action-held")
@@ -164,4 +163,29 @@ class PanelFilesJourney : TalkJourney() {
 
     private fun sha256(file: File): String =
         MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+
+    private fun diagKill(label: String, again: Long = -1, night: Boolean = false) {
+        android.util.Log.i("DiagPanel", "experiment $label")
+        if (night) night(true)
+        kill()
+        if (again >= 0) { Thread.sleep(again); kill() }
+        val ok = runCatching { requireWordsOnPage("Show harbour-tides.pdf", "diag $label", 30_000) }.isSuccess
+        val unresponsive = device.findObject(By.res("panel-card-unresponsive")) != null
+        android.util.Log.i("DiagPanel", "experiment $label shows=$ok unresponsive=$unresponsive")
+        if (unresponsive) { device.findObject(By.res("panel-card-unresponsive"))?.click(); Thread.sleep(5_000) }
+        if (night) night(false)
+        runCatching { requireWordsOnPage("Show harbour-tides.pdf", "diag $label after", 30_000) }
+            .onFailure { android.util.Log.i("DiagPanel", "experiment $label never recovered") }
+    }
+
+    private fun kill() {
+        instrumentation.runOnMainSync {
+            val root = resumedActivity()?.window?.decorView ?: return@runOnMainSync
+            fun walk(v: android.view.View) {
+                if (v is android.webkit.WebView && android.os.Build.VERSION.SDK_INT >= 29) { val r = v.webViewRenderProcess; android.util.Log.i("DiagPanel", "kill renderer of $v: ${r?.terminate()}") }
+                if (v is android.view.ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
+            }
+            walk(root)
+        }
+    }
 }
