@@ -650,11 +650,9 @@ class SettingsPagesJourney : TalkJourney() {
         // on the list and closed the sheet. A node the list no longer holds takes no press, and a second press that does
         // land leaves the list where it is. The node is reached too when a focused field, such as a project's cost
         // amount, scrolls the page back down to itself after a scroll to the top.
-        repeat(3) {
-            val back = sheetPart("settings-back") ?: return@repeat
-            back.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-            waitForGone(By.res("settings-back"), 5_000)
-        }
+        // Proof: the stale reading, made certain: Back's place is read once and tapped twice.
+        val at = device.findObject(By.res("settings-back"))?.visibleCenter
+        if (at != null) { device.click(at.x, at.y); device.waitForIdle(); device.click(at.x, at.y); device.waitForIdle() }
         settingsReveal(By.res("settings-computer"), "the Settings list")
     }
 
