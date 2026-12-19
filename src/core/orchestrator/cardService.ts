@@ -1492,6 +1492,10 @@ export class CardService {
     return this.resolutions.resolutionOf(cardId);
   }
 
+  resolutionsOf(cardIds: readonly string[]): Map<string, CardResolution> {
+    return this.resolutions.resolutionsOf(cardIds);
+  }
+
   newestResolutionForTask(...args: Parameters<CardResolutions["newestResolutionForTask"]>) {
     return this.resolutions.newestResolutionForTask(...args);
   }
