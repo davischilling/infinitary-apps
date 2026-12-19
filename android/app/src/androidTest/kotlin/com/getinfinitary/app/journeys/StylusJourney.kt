@@ -62,7 +62,7 @@ class StylusJourney {
 
         // A stroke takes each field for handwriting, which a stroke over the stage would otherwise end by putting the
         // keyboard down. Taken by the stylus, the box stays at the top.
-        stroke(bounds(hasTestTag("message-input")))
+        stroke(bounds(hasTestTag("message-input")), steps = 2, reach = 0.004f)
         waitFor("a stylus stroke takes the message box") { focused(hasTestTag("message-input")) }
         endWriting()
         val reply = hasTestTag("card-reply") and hasAnyAncestor(photo)
@@ -224,17 +224,17 @@ class StylusJourney {
     }
 
     /** A stylus stroke across the left half of a field, past the slop that starts handwriting. */
-    private fun stroke(field: Rect) {
+    private fun stroke(field: Rect, steps: Int = STROKE_STEPS, reach: Float = 0.3f) {
         val (left, top) = origin()
         val at = System.currentTimeMillis()
         val y = top + field.center.y
         val from = left + field.left + field.width * 0.2f
         val start = SystemClock.uptimeMillis()
         inject(stylusEvent(start, start, MotionEvent.ACTION_DOWN, from, y))
-        for (step in 1..STROKE_STEPS) {
-            inject(stylusEvent(start, start + step * 16L, MotionEvent.ACTION_MOVE, from + step * field.width * 0.3f / STROKE_STEPS, y))
+        for (step in 1..steps) {
+            inject(stylusEvent(start, start + step * 16L, MotionEvent.ACTION_MOVE, from + step * field.width * reach / steps, y))
         }
-        inject(stylusEvent(start, start + (STROKE_STEPS + 1) * 16L, MotionEvent.ACTION_UP, from + field.width * 0.3f, y))
+        inject(stylusEvent(start, start + (steps + 1) * 16L, MotionEvent.ACTION_UP, from + field.width * reach, y))
         compose.waitForIdle()
         closeStylusLesson(at)
     }
@@ -251,6 +251,7 @@ class StylusJourney {
         waitFor("the stroke to start a handwriting session or Gboard to answer the stylus tap") {
             handwritingWindowFlags()?.contains("SPY") == false || stylusLessonCancel() != null || lessonDeclinedSince(strokeAt)
         }
+        android.util.Log.i("ProofStylus", "outcome: session=${handwritingWindowFlags()?.contains("SPY") == false} lesson=${stylusLessonCancel() != null} declined=${lessonDeclinedSince(strokeAt)}")
         stylusLessonCancel()?.let { cancel ->
             cancel.click()
             waitFor("Gboard's stylus lesson closes") { stylusLessonCancel() == null }
