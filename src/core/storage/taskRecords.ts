@@ -1568,6 +1568,7 @@ export class TaskStore {
   listReady(): TaskRecord[] {
     return this.listOpenWork(
       "ready",
+      // i18n-exempt: SQL, never shown to a person
       `WHERE t.status = 'open' AND t.kind = 'work'
          AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
          AND NOT EXISTS (
@@ -1587,6 +1588,7 @@ export class TaskStore {
   listAwaitingApproval(): TaskRecord[] {
     return this.listOpenWork(
       "awaiting-approval",
+      // i18n-exempt: SQL, never shown to a person
       `WHERE t.status = 'open' AND t.kind = 'work'
          AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
          AND EXISTS (
@@ -1603,6 +1605,7 @@ export class TaskStore {
   listDeadBlocked(): TaskRecord[] {
     return this.listOpenWork(
       "dead-blocked",
+      // i18n-exempt: SQL, never shown to a person
       `WHERE t.status = 'open' AND t.kind = 'work' AND t.gate_kind IS NULL
          AND EXISTS (
            SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
@@ -1622,18 +1625,21 @@ export class TaskStore {
   private listOpenWork(key: string, where: string): TaskRecord[] {
     const known = this.projection?.lists.get(key);
     if (known) return known;
+    // i18n-exempt: SQL, never shown to a person
     const order = "ORDER BY t.priority, t.created_at, t.seq";
     const kept = this.keeping();
     const records = kept
       ? this.readIds(
           // i18n-exempt: SQL, never shown to a person
-          prepared(this.db, `SELECT t.id FROM tasks t ${where} ${order}`)
-            .pluck()
-            .all() as string[],
+          prepared(this.db, `SELECT t.id FROM tasks t ${where} ${order}`).pluck().all() as string[],
           kept,
         )
       : this.read(
-          prepared(this.db, `SELECT t.* FROM ${this.readTable()} t ${where} ${order}`).all() as Row[],
+          prepared(
+            this.db,
+            // i18n-exempt: SQL, never shown to a person
+            `SELECT t.* FROM ${this.readTable()} t ${where} ${order}`,
+          ).all() as Row[],
         );
     this.projection?.lists.set(key, records);
     return records;
