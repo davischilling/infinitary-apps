@@ -16046,6 +16046,11 @@
                               "memoryBytes"
                             ]
                           },
+                          "diskFreeBytes": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
                           "ageMs": {
                             "type": "integer",
                             "minimum": 0,
@@ -187596,6 +187601,11 @@
                               "memoryBytes"
                             ]
                           },
+                          "diskFreeBytes": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
                           "ageMs": {
                             "type": "integer",
                             "minimum": 0,
@@ -209564,6 +209574,11 @@
                       "cpu",
                       "memoryBytes"
                     ]
+                  },
+                  "diskFreeBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
                   },
                   "ageMs": {
                     "type": "integer",
