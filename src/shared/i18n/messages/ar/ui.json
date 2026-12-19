@@ -217,8 +217,11 @@
   "uiVoiceAccept": "قبول",
   "uiVoiceHint": "اكتب، أو اضغط على ⌥ الأيمن أو استمر بالضغط للتحدث",
   "uiVoiceImage": "صورة",
+  "uiVoiceKey": "{key} الأيمن",
   "uiVoiceLevel": "مستوى الصوت المباشر",
   "uiVoiceRemove": "إزالة {name}",
+  "uiVoiceStart": "ابدأ التحدث",
+  "uiVoiceStop": "أوقف التحدث",
   "uiVoiceSubmit": "إرسال",
   "uiVoiceTaskPrompt": "طلب المهمة"
 }

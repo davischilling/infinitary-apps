@@ -16,6 +16,8 @@ export interface VoiceInputProps {
   /** Left end of the pill while recording. */
   onAbandon?: () => void;
   onAccept?: () => void;
+  /** The microphone button: a click starts talking, and the lit button stops it through `onAccept`. Absent, a recording keeps the accept check. */
+  talk?: { onStart: () => void; keys?: { keys?: string; "aria-keyshortcuts"?: string } };
   /** Rightmost control while recording. */
   onSubmit?: () => void;
   /** Fired with true/false as the idle input gains/loses focus — hosts use it to put the Firstmate into listening. */

@@ -8339,6 +8339,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s で書く</string>
     <string name="shellPromptTranscribing">話した内容を文字に起こしています</string>
     <string name="shellPromptTranscribingShort">文字起こし中</string>
+    <string name="shellPromptTypeOrTalk">入力か会話</string>
     <string name="shellPromptVoice">入力するか、右 %1$s を押す/長押しして話す</string>
     <string name="shellPromptVoiceShort">右 %1$s を押す/長押しして話す</string>
     <string name="shellPromptVoiceShortest">右 %1$s を長押しして話す</string>
@@ -8743,8 +8744,11 @@
     <string name="uiVoiceAccept">確定</string>
     <string name="uiVoiceHint">入力するか、右 ⌥ を押す/長押しして話す</string>
     <string name="uiVoiceImage">画像</string>
+    <string name="uiVoiceKey">右 %1$s</string>
     <string name="uiVoiceLevel">現在の音声レベル</string>
     <string name="uiVoiceRemove">%1$s を削除</string>
+    <string name="uiVoiceStart">話し始める</string>
+    <string name="uiVoiceStop">話し終える</string>
     <string name="uiVoiceSubmit">送信</string>
     <string name="uiVoiceTaskPrompt">タスクの指示</string>
     <string name="updateAlreadyInstalling">アップデートはすでにインストール中です。</string>

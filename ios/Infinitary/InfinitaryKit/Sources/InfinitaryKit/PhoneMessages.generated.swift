@@ -7797,6 +7797,7 @@ public enum PhoneMessages {
     public static func `shellPromptReturnToMessageShortest`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessageShortest", [`key`]) }
     public static func `shellPromptTranscribing`() -> String { PhoneWords.format("shellPromptTranscribing", []) }
     public static func `shellPromptTranscribingShort`() -> String { PhoneWords.format("shellPromptTranscribingShort", []) }
+    public static func `shellPromptTypeOrTalk`() -> String { PhoneWords.format("shellPromptTypeOrTalk", []) }
     public static func `shellPromptVoice`(`key`: String) -> String { PhoneWords.format("shellPromptVoice", [`key`]) }
     public static func `shellPromptVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShort", [`key`]) }
     public static func `shellPromptVoiceShortest`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShortest", [`key`]) }
@@ -8179,8 +8180,11 @@ public enum PhoneMessages {
     public static func `uiVoiceAccept`() -> String { PhoneWords.format("uiVoiceAccept", []) }
     public static func `uiVoiceHint`() -> String { PhoneWords.format("uiVoiceHint", []) }
     public static func `uiVoiceImage`() -> String { PhoneWords.format("uiVoiceImage", []) }
+    public static func `uiVoiceKey`(`key`: String) -> String { PhoneWords.format("uiVoiceKey", [`key`]) }
     public static func `uiVoiceLevel`() -> String { PhoneWords.format("uiVoiceLevel", []) }
     public static func `uiVoiceRemove`(`name`: String) -> String { PhoneWords.format("uiVoiceRemove", [`name`]) }
+    public static func `uiVoiceStart`() -> String { PhoneWords.format("uiVoiceStart", []) }
+    public static func `uiVoiceStop`() -> String { PhoneWords.format("uiVoiceStop", []) }
     public static func `uiVoiceSubmit`() -> String { PhoneWords.format("uiVoiceSubmit", []) }
     public static func `uiVoiceTaskPrompt`() -> String { PhoneWords.format("uiVoiceTaskPrompt", []) }
     public static func `updateAlreadyInstalling`() -> String { PhoneWords.format("updateAlreadyInstalling", []) }
@@ -16166,6 +16170,7 @@ extension PhoneWords {
         "shellPromptReturnToMessageShortest": ["key"],
         "shellPromptTranscribing": [],
         "shellPromptTranscribingShort": [],
+        "shellPromptTypeOrTalk": [],
         "shellPromptVoice": ["key"],
         "shellPromptVoiceShort": ["key"],
         "shellPromptVoiceShortest": ["key"],
@@ -16548,8 +16553,11 @@ extension PhoneWords {
         "uiVoiceAccept": [],
         "uiVoiceHint": [],
         "uiVoiceImage": [],
+        "uiVoiceKey": ["key"],
         "uiVoiceLevel": [],
         "uiVoiceRemove": ["name"],
+        "uiVoiceStart": [],
+        "uiVoiceStop": [],
         "uiVoiceSubmit": [],
         "uiVoiceTaskPrompt": [],
         "updateAlreadyInstalling": [],

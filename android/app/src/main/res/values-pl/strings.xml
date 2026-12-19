@@ -9155,6 +9155,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s – pisz</string>
     <string name="shellPromptTranscribing">trwa transkrypcja twojej wypowiedzi</string>
     <string name="shellPromptTranscribingShort">transkrypcja</string>
+    <string name="shellPromptTypeOrTalk">pisz lub mów</string>
     <string name="shellPromptVoice">pisz albo naciśnij lub przytrzymaj prawy %1$s, aby mówić</string>
     <string name="shellPromptVoiceShort">naciśnij lub przytrzymaj prawy %1$s, aby mówić</string>
     <string name="shellPromptVoiceShortest">prawy %1$s – mów</string>
@@ -9592,8 +9593,11 @@
     <string name="uiVoiceAccept">Zaakceptuj</string>
     <string name="uiVoiceHint">pisz albo naciśnij lub przytrzymaj prawy ⌥, żeby mówić</string>
     <string name="uiVoiceImage">obraz</string>
+    <string name="uiVoiceKey">prawy %1$s</string>
     <string name="uiVoiceLevel">Bieżący poziom głosu</string>
     <string name="uiVoiceRemove">Usuń %1$s</string>
+    <string name="uiVoiceStart">Zacznij mówić</string>
+    <string name="uiVoiceStop">Przestań mówić</string>
     <string name="uiVoiceSubmit">Wyślij</string>
     <string name="uiVoiceTaskPrompt">Wiadomość dla zadania</string>
     <string name="updateAlreadyInstalling">Aktualizacja jest już instalowana.</string>

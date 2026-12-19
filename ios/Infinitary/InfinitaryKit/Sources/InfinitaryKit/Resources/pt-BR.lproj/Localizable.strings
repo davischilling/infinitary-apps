@@ -7517,9 +7517,10 @@
 "shellPromptOnCall" = "fale, ou digite";
 "shellPromptReturnToMessage" = "pressione %1$@ para escrever uma mensagem";
 "shellPromptReturnToMessageShort" = "pressione %1$@ para escrever";
-"shellPromptReturnToMessageShortest" = "%1$@ para escrever";
+"shellPromptReturnToMessageShortest" = "%1$@: escrever";
 "shellPromptTranscribing" = "transcrevendo o que você disse";
 "shellPromptTranscribingShort" = "transcrevendo";
+"shellPromptTypeOrTalk" = "digite ou fale";
 "shellPromptVoice" = "digite, ou pressione/segure o %1$@ direito para falar";
 "shellPromptVoiceShort" = "pressione/segure o %1$@ direito para falar";
 "shellPromptVoiceShortest" = "%1$@ direito para falar";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "Aceitar";
 "uiVoiceHint" = "digite, ou pressione/segure o ⌥ direito para falar";
 "uiVoiceImage" = "imagem";
+"uiVoiceKey" = "%1$@ direito";
 "uiVoiceLevel" = "Nível da voz ao vivo";
 "uiVoiceRemove" = "Remover %1$@";
+"uiVoiceStart" = "Começar a falar";
+"uiVoiceStop" = "Parar de falar";
 "uiVoiceSubmit" = "Enviar";
 "uiVoiceTaskPrompt" = "Pedido da tarefa";
 "updateAlreadyInstalling" = "A atualização já está sendo instalada.";

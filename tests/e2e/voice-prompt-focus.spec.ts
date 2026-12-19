@@ -109,3 +109,51 @@ test("a transcript lands at the caret mid-draft, and the draft stays on screen w
     await app.close();
   }
 });
+
+// The captain: "instead of pressing to talk, i want to click in the microphone to
+// activate it and be able to talk".
+test("a click on the microphone starts talking, the lit one stops it, and nothing is sent", async () => {
+  const app = await launchApp({ withMockProvider: true, voiceTranscript: TRANSCRIPT });
+  try {
+    const { page } = app;
+    await provideSpeech(page);
+    const input = page.getByRole("textbox", { name: "Task prompt" });
+    await expect(input).toBeEnabled();
+    const start = page.getByRole("button", { name: m.uiVoiceStart() });
+    const stop = page.getByRole("button", { name: m.uiVoiceStop() });
+
+    await start.click();
+    await expect(stop).toHaveAttribute("aria-pressed", "true");
+    await expect(stop).toBeFocused();
+    await waitForSpeechCapture(page);
+    await stop.click();
+    await expect(input).toHaveValue(`${TRANSCRIPT} `);
+    await expect(input).toBeFocused();
+
+    // From the keyboard: Enter starts, Escape drops it and keeps the draft.
+    await start.focus();
+    await page.keyboard.press("Enter");
+    await expect(stop).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(stop).toHaveCount(0);
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue(`${TRANSCRIPT} `);
+
+    // The dictation key stops a clicked recording, as a second tap would.
+    await start.click();
+    await waitForSpeechCapture(page);
+    await page.keyboard.down(DICTATION_KEY);
+    await page.keyboard.up(DICTATION_KEY);
+    await expect(input).toHaveValue(`${TRANSCRIPT} ${TRANSCRIPT} `);
+    await expect(stop).toHaveCount(0);
+
+    // A sent turn would have emptied the box and reached the stand-in.
+    expect(
+      (app.mockProvider?.requestBodies() ?? []).some((body) =>
+        latestServedTurn(body)?.segments.some((segment) => segment.body.includes(TRANSCRIPT)),
+      ),
+    ).toBe(false);
+  } finally {
+    await app.close();
+  }
+});

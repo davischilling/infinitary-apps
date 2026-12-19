@@ -199,8 +199,11 @@
   "uiVoiceAccept": "Принять",
   "uiVoiceHint": "введите текст или нажмите либо удерживайте правый ⌥, чтобы говорить",
   "uiVoiceImage": "изображение",
+  "uiVoiceKey": "правый {key}",
   "uiVoiceLevel": "Текущая громкость голоса",
   "uiVoiceRemove": "Убрать {name}",
+  "uiVoiceStart": "Начать говорить",
+  "uiVoiceStop": "Закончить говорить",
   "uiVoiceSubmit": "Отправить",
   "uiVoiceTaskPrompt": "Сообщение для задачи"
 }

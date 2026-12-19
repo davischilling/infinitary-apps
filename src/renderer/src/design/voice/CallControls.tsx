@@ -93,6 +93,64 @@ function useLeavesFocusTo(ref: RefObject<HTMLElement | null>, to: LeavesFocusTo 
 const CALL_BUTTON = 26;
 const CHIP_BUTTON = 22;
 
+/**
+ * The message box's microphone (design skill `components/voice/VoiceInput.
+ * prompt.md`): a click starts talking, and while it talks the same control,
+ * lit, stops it.
+ */
+export function MicButton({
+  talking,
+  onPress,
+  keys,
+  leavesFocusTo,
+  ref,
+}: {
+  talking: boolean;
+  onPress: () => void;
+  keys?: ControlKeys | undefined;
+  /** Read once the press has redrawn the box, so it can name the button that took over. */
+  leavesFocusTo: () => HTMLElement | null;
+  ref?: React.Ref<HTMLButtonElement>;
+}) {
+  const held = useRef<HTMLSpanElement>(null);
+  const next = useRef(leavesFocusTo);
+  next.current = leavesFocusTo;
+  useLayoutEffect(() => {
+    const leaving = held.current;
+    return () => {
+      if (!leaving?.contains(document.activeElement)) return;
+      // No forced ring: the browser keeps it for a key and leaves it off a click.
+      queueMicrotask(() => {
+        if (document.activeElement === document.body) next.current()?.focus();
+      });
+    };
+  }, []);
+  return (
+    <span ref={held} style={{ display: "flex", flex: "none" }}>
+      <IconButton
+        ref={ref}
+        label={talking ? m.uiVoiceStop() : m.uiVoiceStart()}
+        tone={talking ? "accent" : "neutral"}
+        aria-pressed={talking}
+        data-voice-mic=""
+        {...keys}
+        // The second click of a double-click would undo the first, and a
+        // restart drops words still being transcribed.
+        onClick={(event) => {
+          if (event.detail <= 1) onPress();
+        }}
+        // A held Enter presses once.
+        onKeyDown={(event) => {
+          if (event.repeat && event.key === "Enter") event.preventDefault();
+        }}
+        style={talking ? { background: "var(--accent)", color: "var(--bg-0)" } : undefined}
+      >
+        <Glyph d={MIC} />
+      </IconButton>
+    </span>
+  );
+}
+
 /** The voice mark before words the captain said on a call. */
 export function SpokenMark() {
   return (

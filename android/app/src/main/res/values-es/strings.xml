@@ -8880,9 +8880,10 @@
     <string name="shellPromptOnCall">habla o escribe</string>
     <string name="shellPromptReturnToMessage">presiona %1$s para escribir un mensaje</string>
     <string name="shellPromptReturnToMessageShort">presiona %1$s para escribir</string>
-    <string name="shellPromptReturnToMessageShortest">%1$s para escribir</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s: escribir</string>
     <string name="shellPromptTranscribing">transcribiendo lo que dijiste</string>
     <string name="shellPromptTranscribingShort">transcribiendo</string>
+    <string name="shellPromptTypeOrTalk">escribe o habla</string>
     <string name="shellPromptVoice">escribe, o presiona o mantén %1$s derecha para hablar</string>
     <string name="shellPromptVoiceShort">presiona o mantén %1$s derecha para hablar</string>
     <string name="shellPromptVoiceShortest">%1$s derecha para hablar</string>
@@ -9309,8 +9310,11 @@
     <string name="uiVoiceAccept">Aceptar</string>
     <string name="uiVoiceHint">escribe, o presiona o mantén ⌥ derecha para hablar</string>
     <string name="uiVoiceImage">imagen</string>
+    <string name="uiVoiceKey">%1$s derecha</string>
     <string name="uiVoiceLevel">Nivel de voz en directo</string>
     <string name="uiVoiceRemove">Quitar %1$s</string>
+    <string name="uiVoiceStart">Empezar a hablar</string>
+    <string name="uiVoiceStop">Dejar de hablar</string>
     <string name="uiVoiceSubmit">Enviar</string>
     <string name="uiVoiceTaskPrompt">Indicación de la tarea</string>
     <string name="updateAlreadyInstalling">La actualización ya se está instalando.</string>

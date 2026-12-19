@@ -8611,6 +8611,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s to write</string>
     <string name="shellPromptTranscribing">transcribing what you said</string>
     <string name="shellPromptTranscribingShort">transcribing</string>
+    <string name="shellPromptTypeOrTalk">type or talk</string>
     <string name="shellPromptVoice">type, or press/hold right %1$s to talk</string>
     <string name="shellPromptVoiceShort">press/hold right %1$s to talk</string>
     <string name="shellPromptVoiceShortest">hold right %1$s to talk</string>
@@ -9026,8 +9027,11 @@
     <string name="uiVoiceAccept">Accept</string>
     <string name="uiVoiceHint">type, or press/hold right ⌥ to talk</string>
     <string name="uiVoiceImage">image</string>
+    <string name="uiVoiceKey">right %1$s</string>
     <string name="uiVoiceLevel">Live voice level</string>
     <string name="uiVoiceRemove">Remove %1$s</string>
+    <string name="uiVoiceStart">Start talking</string>
+    <string name="uiVoiceStop">Stop talking</string>
     <string name="uiVoiceSubmit">Submit</string>
     <string name="uiVoiceTaskPrompt">Task prompt</string>
     <string name="updateAlreadyInstalling">The update is already installing.</string>

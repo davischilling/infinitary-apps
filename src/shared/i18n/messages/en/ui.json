@@ -181,8 +181,11 @@
   "uiVoiceAccept": "Accept",
   "uiVoiceHint": "type, or press/hold right ⌥ to talk",
   "uiVoiceImage": "image",
+  "uiVoiceKey": "right {key}",
   "uiVoiceLevel": "Live voice level",
   "uiVoiceRemove": "Remove {name}",
+  "uiVoiceStart": "Start talking",
+  "uiVoiceStop": "Stop talking",
   "uiVoiceSubmit": "Submit",
   "uiVoiceTaskPrompt": "Task prompt"
 }

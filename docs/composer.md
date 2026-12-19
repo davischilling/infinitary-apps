@@ -383,6 +383,11 @@ Dictation defaults on with right ⌥, and with right Ctrl on Linux, where right 
 Click the key and press right ⌥, right ⌘ or right ⌃ (right Alt, right Super or right Ctrl on Linux); Esc cancels.
 The hint follows the saved key.
 A tap of the key starts talking and the next press stops it; a hold talks until it is released (`followDictationKey`, `src/renderer/src/app/dictationKey.ts`).
+The microphone button beside the main message does the same as a tap, by click: it starts talking into the main message, whatever holds focus, and the lit button stops it (`MicButton`, `src/renderer/src/design/voice/CallControls.tsx`).
+The button is there only while dictation is on, speech can run on this computer, the input is not held and no call is on.
+It stands before Call or Send, and while talking it takes the accept check's place; its stop keeps even the shortest clip, the window losing focus leaves it talking, and a press of the dictation key stops it too.
+It takes a column of the box, so the voice and first-run hints end on "type or talk" beside it, and a narrow empty box stops evening its sides to give the hint that room.
+It is a Tab stop, Enter and Space press it, and it has no window command: the dictation key is the keyboard's way.
 Right ⌥ starts talking the moment it goes down.
 Right ⌘ and right ⌃ also hold shortcuts, so their press starts nothing until it is a tap, released within a quarter of a second, or a hold, held that long on its own.
 Another key pressed with one of them before then is that key's shortcut, and it runs with nothing recording: right ⌘+L goes to the main message, right ⌘+Enter sends, right ⌃+U deletes back to the start of the line.
@@ -409,7 +414,7 @@ The macOS prompt carries the app's own sentence (`NSMicrophoneUsageDescription` 
 A "Microphone access" card an earlier version raised comes down at the next launch.
 Development and e2e runs stand in for macOS's answer with `INFINITARY_MIC_ACCESS`; the e2e launcher sets `granted` unless a spec names another.
 
-- Recording keeps the draft on screen, read-only and dimmed; the foot row becomes abandon · waveform · accept · submit.
+- Recording keeps the draft on screen, read-only and dimmed; the foot row becomes abandon · waveform · the lit microphone · submit, with accept in the microphone's place during a call.
   From an empty field the text row folds away, so the pill is the one-row waveform it always was.
 - The field reports its caret (`onSelect`, blur) into `inputCaret`.
   `insertVoiceTranscript(draft, caret, transcript)` puts the transcript there, with a space before it only when the character before is not a space, an opening bracket or the start, and a space after it only when the next character is not a space or closing punctuation.

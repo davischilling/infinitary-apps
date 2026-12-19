@@ -127,6 +127,7 @@
   "shellPromptReturnToMessageShortest": "{key} để viết",
   "shellPromptTranscribing": "đang chuyển lời nói thành chữ",
   "shellPromptTranscribingShort": "đang chép lời",
+  "shellPromptTypeOrTalk": "gõ hoặc nói",
   "shellPromptVoice": "nhập chữ, hoặc nhấn/giữ phím {key} phải để nói",
   "shellPromptVoiceShort": "nhấn/giữ phím {key} phải để nói",
   "shellPromptVoiceShortest": "giữ phím {key} phải để nói",

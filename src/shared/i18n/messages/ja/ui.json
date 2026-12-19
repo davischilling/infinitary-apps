@@ -172,8 +172,11 @@
   "uiVoiceAccept": "確定",
   "uiVoiceHint": "入力するか、右 ⌥ を押す/長押しして話す",
   "uiVoiceImage": "画像",
+  "uiVoiceKey": "右 {key}",
   "uiVoiceLevel": "現在の音声レベル",
   "uiVoiceRemove": "{name} を削除",
+  "uiVoiceStart": "話し始める",
+  "uiVoiceStop": "話し終える",
   "uiVoiceSubmit": "送信",
   "uiVoiceTaskPrompt": "タスクの指示"
 }

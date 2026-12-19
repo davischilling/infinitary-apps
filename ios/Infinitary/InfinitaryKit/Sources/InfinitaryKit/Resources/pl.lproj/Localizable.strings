@@ -7520,6 +7520,7 @@
 "shellPromptReturnToMessageShortest" = "%1$@ – pisz";
 "shellPromptTranscribing" = "trwa transkrypcja twojej wypowiedzi";
 "shellPromptTranscribingShort" = "transkrypcja";
+"shellPromptTypeOrTalk" = "pisz lub mów";
 "shellPromptVoice" = "pisz albo naciśnij lub przytrzymaj prawy %1$@, aby mówić";
 "shellPromptVoiceShort" = "naciśnij lub przytrzymaj prawy %1$@, aby mówić";
 "shellPromptVoiceShortest" = "prawy %1$@ – mów";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "Zaakceptuj";
 "uiVoiceHint" = "pisz albo naciśnij lub przytrzymaj prawy ⌥, żeby mówić";
 "uiVoiceImage" = "obraz";
+"uiVoiceKey" = "prawy %1$@";
 "uiVoiceLevel" = "Bieżący poziom głosu";
 "uiVoiceRemove" = "Usuń %1$@";
+"uiVoiceStart" = "Zacznij mówić";
+"uiVoiceStop" = "Przestań mówić";
 "uiVoiceSubmit" = "Wyślij";
 "uiVoiceTaskPrompt" = "Wiadomość dla zadania";
 "updateAlreadyInstalling" = "Aktualizacja jest już instalowana.";

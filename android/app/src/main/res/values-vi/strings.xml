@@ -8339,6 +8339,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s để viết</string>
     <string name="shellPromptTranscribing">đang chuyển lời nói thành chữ</string>
     <string name="shellPromptTranscribingShort">đang chép lời</string>
+    <string name="shellPromptTypeOrTalk">gõ hoặc nói</string>
     <string name="shellPromptVoice">nhập chữ, hoặc nhấn/giữ phím %1$s phải để nói</string>
     <string name="shellPromptVoiceShort">nhấn/giữ phím %1$s phải để nói</string>
     <string name="shellPromptVoiceShortest">giữ phím %1$s phải để nói</string>
@@ -8743,8 +8744,11 @@
     <string name="uiVoiceAccept">Chấp nhận</string>
     <string name="uiVoiceHint">nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói</string>
     <string name="uiVoiceImage">ảnh</string>
+    <string name="uiVoiceKey">%1$s phải</string>
     <string name="uiVoiceLevel">Mức âm lượng giọng nói trực tiếp</string>
     <string name="uiVoiceRemove">Gỡ %1$s</string>
+    <string name="uiVoiceStart">Bắt đầu nói</string>
+    <string name="uiVoiceStop">Dừng nói</string>
     <string name="uiVoiceSubmit">Gửi</string>
     <string name="uiVoiceTaskPrompt">Yêu cầu tác vụ</string>
     <string name="updateAlreadyInstalling">Bản cập nhật đang được cài đặt.</string>

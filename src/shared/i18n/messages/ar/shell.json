@@ -137,6 +137,7 @@
   "shellPromptReturnToMessageShortest": "{key} للكتابة",
   "shellPromptTranscribing": "جارٍ تحويل ما قلته إلى نص",
   "shellPromptTranscribingShort": "جارٍ التحويل إلى نص",
+  "shellPromptTypeOrTalk": "اكتب أو تحدث",
   "shellPromptVoice": "اكتب، أو اضغط على {key} الأيمن أو استمر بالضغط للتحدث",
   "shellPromptVoiceShort": "اضغط على {key} الأيمن أو استمر بالضغط للتحدث",
   "shellPromptVoiceShortest": "تحدث بالضغط على {key} الأيمن",

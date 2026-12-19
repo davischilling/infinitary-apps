@@ -172,8 +172,11 @@
   "uiVoiceAccept": "接受",
   "uiVoiceHint": "输入文字，或按一下/按住右侧 ⌥ 说话",
   "uiVoiceImage": "图片",
+  "uiVoiceKey": "右侧 {key}",
   "uiVoiceLevel": "实时音量",
   "uiVoiceRemove": "移除 {name}",
+  "uiVoiceStart": "开始说话",
+  "uiVoiceStop": "停止说话",
   "uiVoiceSubmit": "提交",
   "uiVoiceTaskPrompt": "任务提示"
 }

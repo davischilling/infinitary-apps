@@ -127,6 +127,7 @@
   "shellPromptReturnToMessageShortest": "{key} 输入",
   "shellPromptTranscribing": "正在转写你说的话",
   "shellPromptTranscribingShort": "正在转写",
+  "shellPromptTypeOrTalk": "打字或说话",
   "shellPromptVoice": "输入文字，或按一下/按住右侧 {key} 说话",
   "shellPromptVoiceShort": "按一下/按住右侧 {key} 说话",
   "shellPromptVoiceShortest": "按住右侧 {key} 说话",

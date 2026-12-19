@@ -9699,6 +9699,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s للكتابة</string>
     <string name="shellPromptTranscribing">جارٍ تحويل ما قلته إلى نص</string>
     <string name="shellPromptTranscribingShort">جارٍ التحويل إلى نص</string>
+    <string name="shellPromptTypeOrTalk">اكتب أو تحدث</string>
     <string name="shellPromptVoice">اكتب، أو اضغط على %1$s الأيمن أو استمر بالضغط للتحدث</string>
     <string name="shellPromptVoiceShort">اضغط على %1$s الأيمن أو استمر بالضغط للتحدث</string>
     <string name="shellPromptVoiceShortest">تحدث بالضغط على %1$s الأيمن</string>
@@ -10158,8 +10159,11 @@
     <string name="uiVoiceAccept">قبول</string>
     <string name="uiVoiceHint">اكتب، أو اضغط على ⌥ الأيمن أو استمر بالضغط للتحدث</string>
     <string name="uiVoiceImage">صورة</string>
+    <string name="uiVoiceKey">%1$s الأيمن</string>
     <string name="uiVoiceLevel">مستوى الصوت المباشر</string>
     <string name="uiVoiceRemove">إزالة %1$s</string>
+    <string name="uiVoiceStart">ابدأ التحدث</string>
+    <string name="uiVoiceStop">أوقف التحدث</string>
     <string name="uiVoiceSubmit">إرسال</string>
     <string name="uiVoiceTaskPrompt">طلب المهمة</string>
     <string name="updateAlreadyInstalling">التحديث قيد التثبيت بالفعل.</string>

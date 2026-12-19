@@ -8339,6 +8339,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s 키로 쓰기</string>
     <string name="shellPromptTranscribing">말한 내용을 받아쓰는 중</string>
     <string name="shellPromptTranscribingShort">받아쓰는 중</string>
+    <string name="shellPromptTypeOrTalk">입력 또는 말하기</string>
     <string name="shellPromptVoice">입력하거나, 오른쪽 %1$s 키를 누르거나 누른 채로 말하기</string>
     <string name="shellPromptVoiceShort">오른쪽 %1$s 키를 누르거나 누른 채로 말하기</string>
     <string name="shellPromptVoiceShortest">오른쪽 %1$s 키 누른 채 말하기</string>
@@ -8743,8 +8744,11 @@
     <string name="uiVoiceAccept">수락</string>
     <string name="uiVoiceHint">입력하거나, 오른쪽 ⌥를 누르거나 누른 채로 말하세요</string>
     <string name="uiVoiceImage">이미지</string>
+    <string name="uiVoiceKey">오른쪽 %1$s</string>
     <string name="uiVoiceLevel">실시간 음성 크기</string>
     <string name="uiVoiceRemove">%1$s 제거</string>
+    <string name="uiVoiceStart">말하기 시작</string>
+    <string name="uiVoiceStop">말하기 중지</string>
     <string name="uiVoiceSubmit">보내기</string>
     <string name="uiVoiceTaskPrompt">작업 요청</string>
     <string name="updateAlreadyInstalling">업데이트를 이미 설치하고 있어요.</string>

@@ -8608,9 +8608,10 @@
     <string name="shellPromptOnCall">sprechen oder tippen</string>
     <string name="shellPromptReturnToMessage">drück %1$s, um eine Nachricht zu schreiben</string>
     <string name="shellPromptReturnToMessageShort">drück %1$s zum Schreiben</string>
-    <string name="shellPromptReturnToMessageShortest">%1$s zum Schreiben</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s: tippen</string>
     <string name="shellPromptTranscribing">wandle um, was du gesagt hast</string>
     <string name="shellPromptTranscribingShort">wandle um</string>
+    <string name="shellPromptTypeOrTalk">tippen, reden</string>
     <string name="shellPromptVoice">tippen oder rechte %1$s drücken/halten zum Sprechen</string>
     <string name="shellPromptVoiceShort">rechte %1$s drücken/halten zum Sprechen</string>
     <string name="shellPromptVoiceShortest">halt rechte %1$s, sprich</string>
@@ -9026,8 +9027,11 @@
     <string name="uiVoiceAccept">Übernehmen</string>
     <string name="uiVoiceHint">tippen oder rechte ⌥ drücken/halten zum Sprechen</string>
     <string name="uiVoiceImage">Bild</string>
+    <string name="uiVoiceKey">rechte %1$s</string>
     <string name="uiVoiceLevel">Aktueller Sprachpegel</string>
     <string name="uiVoiceRemove">%1$s entfernen</string>
+    <string name="uiVoiceStart">Sprechen starten</string>
+    <string name="uiVoiceStop">Sprechen beenden</string>
     <string name="uiVoiceSubmit">Senden</string>
     <string name="uiVoiceTaskPrompt">Aufgabentext</string>
     <string name="updateAlreadyInstalling">Das Update wird bereits installiert.</string>

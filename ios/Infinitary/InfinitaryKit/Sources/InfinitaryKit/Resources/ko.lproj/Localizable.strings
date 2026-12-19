@@ -7522,6 +7522,7 @@
 "shellPromptReturnToMessageShortest" = "%1$@ 키로 쓰기";
 "shellPromptTranscribing" = "말한 내용을 받아쓰는 중";
 "shellPromptTranscribingShort" = "받아쓰는 중";
+"shellPromptTypeOrTalk" = "입력 또는 말하기";
 "shellPromptVoice" = "입력하거나, 오른쪽 %1$@ 키를 누르거나 누른 채로 말하기";
 "shellPromptVoiceShort" = "오른쪽 %1$@ 키를 누르거나 누른 채로 말하기";
 "shellPromptVoiceShortest" = "오른쪽 %1$@ 키 누른 채 말하기";
@@ -7893,8 +7894,11 @@
 "uiVoiceAccept" = "수락";
 "uiVoiceHint" = "입력하거나, 오른쪽 ⌥를 누르거나 누른 채로 말하세요";
 "uiVoiceImage" = "이미지";
+"uiVoiceKey" = "오른쪽 %1$@";
 "uiVoiceLevel" = "실시간 음성 크기";
 "uiVoiceRemove" = "%1$@ 제거";
+"uiVoiceStart" = "말하기 시작";
+"uiVoiceStop" = "말하기 중지";
 "uiVoiceSubmit" = "보내기";
 "uiVoiceTaskPrompt" = "작업 요청";
 "updateAlreadyInstalling" = "업데이트를 이미 설치하고 있어요.";

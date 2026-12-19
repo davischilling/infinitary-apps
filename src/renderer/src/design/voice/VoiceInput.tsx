@@ -39,7 +39,7 @@ import { IconButton } from "../core/IconButton";
 import { KeyCap } from "../core/KeyCap";
 import { TypingMark } from "../core/TypingMark";
 import { focusWithRing } from "../focus";
-import { CallButton, type CallFace, CallRow, type ControlKeys } from "./CallControls";
+import { CallButton, type CallFace, CallRow, type ControlKeys, MicButton } from "./CallControls";
 
 const vicoS = {
   fill: "none",
@@ -199,6 +199,12 @@ export type VoiceInputProps = {
   level?: number;
   onAbandon?: () => void;
   onAccept?: () => void;
+  /**
+   * The microphone button (docs/composer.md, "Voice"): a click starts
+   * talking, and the lit button stops it through `onAccept`. Absent, the
+   * input offers no button and a recording keeps the accept check.
+   */
+  talk?: { onStart: () => void; keys?: ControlKeys | undefined } | undefined;
   onSubmit?: () => void;
   onFocusChange?: (focused: boolean) => void;
   onKeystroke?: () => void;
@@ -261,6 +267,8 @@ const LINE_CAP = 8;
 const SEND_SIZE = 32;
 const ROW_GAP = 10;
 const FIELD_PAD = 8;
+/** The row's width from which an empty box with two trailing buttons still centers its hint. */
+const EVENED_FROM = 400;
 
 function firstWords(text: string): string {
   return (
@@ -577,6 +585,7 @@ export function VoiceInput({
   level = 0.6,
   onAbandon,
   onAccept,
+  talk,
   onSubmit,
   onFocusChange,
   onKeystroke,
@@ -635,6 +644,8 @@ export function VoiceInput({
   const onCall = call?.face != null;
   // The Call button stands where Submit does, while there is nothing to send.
   const startCall = !onCall && !foot && !disabled && !sendable ? call?.onCall : null;
+  const startTalk = talk && !recording && !disabled && !onCall ? talk : null;
+  const litMicRef = useRef<HTMLButtonElement | null>(null);
   // Recording from an empty field is the one-row waveform pill.
   const showText = !(recording && text === "");
   const hint: ComposerHint = over
@@ -664,6 +675,35 @@ export function VoiceInput({
     },
     [shellRef],
   );
+
+  // Each press moves or replaces the button, so focus goes on to the one that
+  // took over, and from a stopped recording back to the field.
+  const focusAfterMic = () => litMicRef.current ?? fieldRef.current;
+  const mic = startTalk ? (
+    <MicButton
+      talking={false}
+      onPress={startTalk.onStart}
+      keys={startTalk.keys}
+      leavesFocusTo={focusAfterMic}
+    />
+  ) : null;
+
+  // The columns the text keeps clear for the buttons after it: the send
+  // control's, and the microphone's before it.
+  const column = SEND_SIZE + ROW_GAP;
+  const clear = (columns: number) => FIELD_PAD + columns * column;
+  let padStart = `${FIELD_PAD}px`;
+  let padEnd = FIELD_PAD;
+  if (foot) padEnd = clear(talk && !onCall ? 2 : 1);
+  else if (text === "" && !disabled) {
+    // Empty, both sides are evened up so the placeholder centers on the input.
+    const leading = files ? 1 : 0;
+    const trailing = (mic ? 1 : 0) + (startCall ? 1 : 0);
+    if (leading > trailing) padEnd = clear(leading - trailing);
+    // A narrow box gives the second column to the hint instead of centering it.
+    else if (mic && trailing > leading)
+      padStart = `clamp(${FIELD_PAD}px, (100% - ${EVENED_FROM}px) * 1000, ${clear(trailing - leading)}px)`;
+  }
 
   const send = (
     <IconButton
@@ -708,8 +748,6 @@ export function VoiceInput({
     ...style,
   };
 
-  // Plain click focuses the field for typing; voice activation is
-  // keybind-only (the host wires the key, never click).
   return (
     <div
       ref={setShell}
@@ -828,17 +866,16 @@ export function VoiceInput({
             flex: 1,
             fontSize: "var(--text-md)",
             lineHeight: "var(--leading-body)",
-            // The text keeps the send control's column clear at every
-            // height, so no line re-wraps when the control moves down. Empty
-            // beside Add files (the send control's size), it clears the same
-            // width on the right, so the placeholder centers on the input;
-            // the Call button fills that column itself.
-            padding: `0 ${foot || (files && !disabled && text === "" && !startCall) ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
+            padding: `0 ${padEnd}px 0 ${padStart}`,
             opacity: recording ? 0.55 : 1,
             transition: "opacity var(--dur-med) var(--ease-out)",
           }}
         />
         {showMark && <TypingMark id={markId} keys={typingMark ?? null} />}
+        {!foot && mic ? (
+          // Held to the line's height, so the one-line pill never grows.
+          <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>{mic}</span>
+        ) : null}
         {!foot && !disabled && sendable ? (
           // Held to the line's height, so the one-line pill never grows.
           <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>{send}</span>
@@ -874,9 +911,19 @@ export function VoiceInput({
               <div style={{ flex: 1, minWidth: 0 }}>
                 <Waveform level={level} />
               </div>
-              <IconButton label={m.uiVoiceAccept()} tone="ok" onClick={onAccept}>
-                {VIco.check}
-              </IconButton>
+              {talk && !onCall ? (
+                <MicButton
+                  ref={litMicRef}
+                  talking
+                  onPress={() => onAccept?.()}
+                  keys={talk.keys}
+                  leavesFocusTo={focusAfterMic}
+                />
+              ) : (
+                <IconButton label={m.uiVoiceAccept()} tone="ok" onClick={onAccept}>
+                  {VIco.check}
+                </IconButton>
+              )}
               <IconButton
                 label={m.uiVoiceSubmit()}
                 tone="accent"
@@ -890,6 +937,7 @@ export function VoiceInput({
             <>
               <HintLine id={hintId} hint={hint} />
               <ComposerCount length={length} max={CONVERSE_TEXT_MAX_CHARS} />
+              {mic}
               {!disabled && sendable ? send : null}
             </>
           )}

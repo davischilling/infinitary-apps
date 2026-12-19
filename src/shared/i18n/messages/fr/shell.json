@@ -131,6 +131,7 @@
   "shellPromptReturnToMessageShortest": "{key} pour écrire",
   "shellPromptTranscribing": "transcription de ce que vous avez dit",
   "shellPromptTranscribingShort": "transcription",
+  "shellPromptTypeOrTalk": "tapez ou parlez",
   "shellPromptVoice": "tapez, ou appuyez/maintenez {key} droite pour parler",
   "shellPromptVoiceShort": "appuyez/maintenez {key} droite pour parler",
   "shellPromptVoiceShortest": "{key} droite pour parler",

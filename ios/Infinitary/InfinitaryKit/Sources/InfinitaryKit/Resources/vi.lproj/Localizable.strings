@@ -7520,6 +7520,7 @@
 "shellPromptReturnToMessageShortest" = "%1$@ để viết";
 "shellPromptTranscribing" = "đang chuyển lời nói thành chữ";
 "shellPromptTranscribingShort" = "đang chép lời";
+"shellPromptTypeOrTalk" = "gõ hoặc nói";
 "shellPromptVoice" = "nhập chữ, hoặc nhấn/giữ phím %1$@ phải để nói";
 "shellPromptVoiceShort" = "nhấn/giữ phím %1$@ phải để nói";
 "shellPromptVoiceShortest" = "giữ phím %1$@ phải để nói";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "Chấp nhận";
 "uiVoiceHint" = "nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói";
 "uiVoiceImage" = "ảnh";
+"uiVoiceKey" = "%1$@ phải";
 "uiVoiceLevel" = "Mức âm lượng giọng nói trực tiếp";
 "uiVoiceRemove" = "Gỡ %1$@";
+"uiVoiceStart" = "Bắt đầu nói";
+"uiVoiceStop" = "Dừng nói";
 "uiVoiceSubmit" = "Gửi";
 "uiVoiceTaskPrompt" = "Yêu cầu tác vụ";
 "updateAlreadyInstalling" = "Bản cập nhật đang được cài đặt.";

@@ -181,8 +181,11 @@
   "uiVoiceAccept": "Übernehmen",
   "uiVoiceHint": "tippen oder rechte ⌥ drücken/halten zum Sprechen",
   "uiVoiceImage": "Bild",
+  "uiVoiceKey": "rechte {key}",
   "uiVoiceLevel": "Aktueller Sprachpegel",
   "uiVoiceRemove": "{name} entfernen",
+  "uiVoiceStart": "Sprechen starten",
+  "uiVoiceStop": "Sprechen beenden",
   "uiVoiceSubmit": "Senden",
   "uiVoiceTaskPrompt": "Aufgabentext"
 }

@@ -129,6 +129,7 @@
   "shellPromptReturnToMessageShortest": "{key} to write",
   "shellPromptTranscribing": "transcribing what you said",
   "shellPromptTranscribingShort": "transcribing",
+  "shellPromptTypeOrTalk": "type or talk",
   "shellPromptVoice": "type, or press/hold right {key} to talk",
   "shellPromptVoiceShort": "press/hold right {key} to talk",
   "shellPromptVoiceShortest": "hold right {key} to talk",

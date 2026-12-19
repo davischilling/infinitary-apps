@@ -96,6 +96,7 @@ Oben stehen Zeilenzahl und Größe, daneben **Aus der Nachricht entfernen**, und
 ### Sprechen statt tippen {#talk-instead-of-typing}
 
 Drück oder halt die Diktiertaste, um zu sprechen.
+Du kannst auch auf das Mikrofon im Nachrichtenfeld klicken, um zu sprechen, und noch einmal, um aufzuhören.
 Der Hinweis im Nachrichtenfeld nennt sie: „tippen oder rechte ⌥ drücken/halten zum Sprechen“.
 Unter Linux und Windows ist die Taste die rechte Ctrl-Taste.
 Was du sagst, wird auf deinem Computer in Text umgewandelt, und du kannst es vor dem Senden bearbeiten.

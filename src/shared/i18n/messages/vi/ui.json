@@ -172,8 +172,11 @@
   "uiVoiceAccept": "Chấp nhận",
   "uiVoiceHint": "nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói",
   "uiVoiceImage": "ảnh",
+  "uiVoiceKey": "{key} phải",
   "uiVoiceLevel": "Mức âm lượng giọng nói trực tiếp",
   "uiVoiceRemove": "Gỡ {name}",
+  "uiVoiceStart": "Bắt đầu nói",
+  "uiVoiceStop": "Dừng nói",
   "uiVoiceSubmit": "Gửi",
   "uiVoiceTaskPrompt": "Yêu cầu tác vụ"
 }

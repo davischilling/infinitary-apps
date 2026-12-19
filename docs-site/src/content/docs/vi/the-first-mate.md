@@ -96,6 +96,7 @@ Số dòng và kích thước hiện ở trên cùng, cạnh **Gỡ khỏi tin n
 ### Nói thay vì gõ {#talk-instead-of-typing}
 
 Nhấn hoặc giữ phím đọc chính tả để nói.
+Bạn cũng có thể bấm vào micrô trong ô tin nhắn để bắt đầu nói, rồi bấm lần nữa để dừng.
 Gợi ý trong ô tin nhắn nêu tên phím đó: “nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói”.
 Trên Linux và Windows, phím đó là Ctrl phải.
 Những gì bạn nói được chuyển thành chữ ngay trên máy tính của bạn, và bạn có thể sửa trước khi gửi.

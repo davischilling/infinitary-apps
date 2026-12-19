@@ -71,6 +71,7 @@ Its lines and size show at the top, with **Remove from message**, and Esc closes
 ### Talk instead of typing
 
 Press or hold the dictation key to talk.
+You can also click the microphone in the message box to start talking, and click it again to stop.
 The hint in the message box names it: "type, or press/hold right ⌥ to talk".
 On Linux and Windows the key is right Ctrl.
 What you say is turned into text on your computer, and you can edit it before sending.

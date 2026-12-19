@@ -96,6 +96,7 @@ Son nombre de lignes et sa taille s’affichent en haut, avec **Retirer du messa
 ### Parler au lieu de taper {#talk-instead-of-typing}
 
 Appuyez sur la touche de dictée, ou maintenez-la, pour parler.
+Vous pouvez aussi cliquer sur le micro dans la zone de message pour commencer à parler, puis recliquer pour arrêter.
 L’indication dans la zone de message la nomme : « tapez, ou appuyez/maintenez ⌥ droite pour parler ».
 Sous Linux et Windows, la touche est Ctrl droite.
 Ce que vous dites est transformé en texte sur votre ordinateur, et vous pouvez le modifier avant de l’envoyer.

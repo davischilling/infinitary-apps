@@ -133,6 +133,7 @@
   "shellPromptReturnToMessageShortest": "{key} – pisz",
   "shellPromptTranscribing": "trwa transkrypcja twojej wypowiedzi",
   "shellPromptTranscribingShort": "transkrypcja",
+  "shellPromptTypeOrTalk": "pisz lub mów",
   "shellPromptVoice": "pisz albo naciśnij lub przytrzymaj prawy {key}, aby mówić",
   "shellPromptVoiceShort": "naciśnij lub przytrzymaj prawy {key}, aby mówić",
   "shellPromptVoiceShortest": "prawy {key} – mów",

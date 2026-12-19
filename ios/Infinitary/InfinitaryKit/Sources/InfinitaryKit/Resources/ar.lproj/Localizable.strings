@@ -7520,6 +7520,7 @@
 "shellPromptReturnToMessageShortest" = "%1$@ للكتابة";
 "shellPromptTranscribing" = "جارٍ تحويل ما قلته إلى نص";
 "shellPromptTranscribingShort" = "جارٍ التحويل إلى نص";
+"shellPromptTypeOrTalk" = "اكتب أو تحدث";
 "shellPromptVoice" = "اكتب، أو اضغط على %1$@ الأيمن أو استمر بالضغط للتحدث";
 "shellPromptVoiceShort" = "اضغط على %1$@ الأيمن أو استمر بالضغط للتحدث";
 "shellPromptVoiceShortest" = "تحدث بالضغط على %1$@ الأيمن";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "قبول";
 "uiVoiceHint" = "اكتب، أو اضغط على ⌥ الأيمن أو استمر بالضغط للتحدث";
 "uiVoiceImage" = "صورة";
+"uiVoiceKey" = "%1$@ الأيمن";
 "uiVoiceLevel" = "مستوى الصوت المباشر";
 "uiVoiceRemove" = "إزالة %1$@";
+"uiVoiceStart" = "ابدأ التحدث";
+"uiVoiceStop" = "أوقف التحدث";
 "uiVoiceSubmit" = "إرسال";
 "uiVoiceTaskPrompt" = "طلب المهمة";
 "updateAlreadyInstalling" = "التحديث قيد التثبيت بالفعل.";

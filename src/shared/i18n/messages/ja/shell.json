@@ -127,6 +127,7 @@
   "shellPromptReturnToMessageShortest": "{key} で書く",
   "shellPromptTranscribing": "話した内容を文字に起こしています",
   "shellPromptTranscribingShort": "文字起こし中",
+  "shellPromptTypeOrTalk": "入力か会話",
   "shellPromptVoice": "入力するか、右 {key} を押す/長押しして話す",
   "shellPromptVoiceShort": "右 {key} を押す/長押しして話す",
   "shellPromptVoiceShortest": "右 {key} を長押しして話す",

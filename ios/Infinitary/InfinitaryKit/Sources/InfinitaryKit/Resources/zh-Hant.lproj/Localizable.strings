@@ -7520,6 +7520,7 @@
 "shellPromptReturnToMessageShortest" = "%1$@ 輸入";
 "shellPromptTranscribing" = "正在把你說的話轉成文字";
 "shellPromptTranscribingShort" = "轉文字中";
+"shellPromptTypeOrTalk" = "打字或說話";
 "shellPromptVoice" = "輸入文字，或按一下/按住右側 %1$@ 說話";
 "shellPromptVoiceShort" = "按一下/按住右側 %1$@ 說話";
 "shellPromptVoiceShortest" = "按住右側 %1$@ 說話";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "接受";
 "uiVoiceHint" = "輸入文字，或按住右側 ⌥ 說話";
 "uiVoiceImage" = "圖片";
+"uiVoiceKey" = "右側 %1$@";
 "uiVoiceLevel" = "即時音量";
 "uiVoiceRemove" = "移除 %1$@";
+"uiVoiceStart" = "開始說話";
+"uiVoiceStop" = "停止說話";
 "uiVoiceSubmit" = "送出";
 "uiVoiceTaskPrompt" = "任務說明";
 "updateAlreadyInstalling" = "更新已在安裝中。";

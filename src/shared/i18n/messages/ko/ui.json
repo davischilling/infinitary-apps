@@ -172,8 +172,11 @@
   "uiVoiceAccept": "수락",
   "uiVoiceHint": "입력하거나, 오른쪽 ⌥를 누르거나 누른 채로 말하세요",
   "uiVoiceImage": "이미지",
+  "uiVoiceKey": "오른쪽 {key}",
   "uiVoiceLevel": "실시간 음성 크기",
   "uiVoiceRemove": "{name} 제거",
+  "uiVoiceStart": "말하기 시작",
+  "uiVoiceStop": "말하기 중지",
   "uiVoiceSubmit": "보내기",
   "uiVoiceTaskPrompt": "작업 요청"
 }

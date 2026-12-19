@@ -8339,6 +8339,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s 输入</string>
     <string name="shellPromptTranscribing">正在转写你说的话</string>
     <string name="shellPromptTranscribingShort">正在转写</string>
+    <string name="shellPromptTypeOrTalk">打字或说话</string>
     <string name="shellPromptVoice">输入文字，或按一下/按住右侧 %1$s 说话</string>
     <string name="shellPromptVoiceShort">按一下/按住右侧 %1$s 说话</string>
     <string name="shellPromptVoiceShortest">按住右侧 %1$s 说话</string>
@@ -8743,8 +8744,11 @@
     <string name="uiVoiceAccept">接受</string>
     <string name="uiVoiceHint">输入文字，或按一下/按住右侧 ⌥ 说话</string>
     <string name="uiVoiceImage">图片</string>
+    <string name="uiVoiceKey">右侧 %1$s</string>
     <string name="uiVoiceLevel">实时音量</string>
     <string name="uiVoiceRemove">移除 %1$s</string>
+    <string name="uiVoiceStart">开始说话</string>
+    <string name="uiVoiceStop">停止说话</string>
     <string name="uiVoiceSubmit">提交</string>
     <string name="uiVoiceTaskPrompt">任务提示</string>
     <string name="updateAlreadyInstalling">更新已在安装中。</string>

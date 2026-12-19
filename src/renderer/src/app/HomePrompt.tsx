@@ -1,4 +1,4 @@
-import { type DictationSettings, dictationKeyCap } from "@shared/dictation";
+import { type DictationKey, type DictationSettings, dictationKeyCap } from "@shared/dictation";
 import { type FirstRunView, isFirstRunHint } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
@@ -29,6 +29,15 @@ import { useTypingMark } from "./typingMarkState";
 import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
 import { WorkSetupNotice } from "./WorkSetupNotice";
+
+/** The dictation key as the microphone button names it, drawn and for assistive technology. */
+function dictationKeyFace(key: DictationKey) {
+  const cap = dictationKeyCap(key, thisDesktop().keys);
+  return {
+    keys: m.uiVoiceKey({ key: cap }),
+    "aria-keyshortcuts": { AltRight: "Alt", MetaRight: "Meta", ControlRight: "Control" }[key],
+  };
+}
 
 /** Prompt lives on the window overlay, so its cap is the window minus
  *  occupied rails, not the stage's `cqw`. */
@@ -66,6 +75,8 @@ export function inputPlaceholder(input: {
   transcribing: boolean;
   returnToMessageKey?: string;
   onCall?: boolean;
+  /** The microphone button stands beside the hint and takes some of its room. */
+  microphone?: boolean;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
@@ -88,13 +99,20 @@ export function inputPlaceholder(input: {
     input.dictation === null ||
     input.dictation?.enabled === false;
   if (input.dictation?.enabled === false) return typeOnly;
+  // Beside the microphone the narrowest box has room for no key's name.
+  const beside = input.microphone ? [m.shellPromptTypeOrTalk()] : [];
   const desktop = thisDesktop();
   const key = dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys);
   if (input.firstRun && isFirstRunHint(input.firstRun)) {
     const frame = [m.shellPromptFirstTask(), ...typeOnly];
     return noVoice
       ? frame
-      : [m.shellPromptFirstTaskVoice({ key }), m.shellPromptFirstTaskVoiceShort({ key }), ...frame];
+      : [
+          m.shellPromptFirstTaskVoice({ key }),
+          m.shellPromptFirstTaskVoiceShort({ key }),
+          ...frame,
+          ...beside,
+        ];
   }
   return noVoice
     ? typeOnly
@@ -102,6 +120,7 @@ export function inputPlaceholder(input: {
         m.shellPromptVoice({ key }),
         m.shellPromptVoiceShort({ key }),
         m.shellPromptVoiceShortest({ key }),
+        ...beside,
       ];
 }
 
@@ -148,6 +167,7 @@ export const HomePrompt = memo(function HomePrompt() {
   const keystroke = useShellStore((s) => s.keystroke);
   const abandonRecording = useShellStore((s) => s.abandonRecording);
   const acceptRecording = useShellStore((s) => s.acceptRecording);
+  const startRecording = useShellStore((s) => s.startRecording);
   const submit = useShellStore((s) => s.submit);
   const attachments = useShellStore((s) => s.attachments);
   const attachImages = useShellStore((s) => s.attachImages);
@@ -193,6 +213,13 @@ export const HomePrompt = memo(function HomePrompt() {
       root.style.removeProperty("--last-turn-lane");
     };
   }, [lane]);
+
+  // The microphone button stands only where a click would record: a call
+  // gives the dictation key to mute, and a held input takes no words.
+  const talk =
+    dictation?.enabled && voiceSupported === true && !held && !onCall
+      ? { onStart: () => startRecording("main"), keys: dictationKeyFace(dictation.key) }
+      : undefined;
 
   const focusRequest = useShellStore((s) => s.focusRequest);
   const focusCaret = useShellStore((s) => s.focusCaret);
@@ -351,6 +378,7 @@ export const HomePrompt = memo(function HomePrompt() {
             transcribing,
             returnToMessageKey,
             onCall,
+            microphone: talk !== undefined,
           })}
           call={call}
           attachments={attachments}
@@ -371,6 +399,7 @@ export const HomePrompt = memo(function HomePrompt() {
           onKeystroke={keystroke}
           onAbandon={abandonRecording}
           onAccept={() => acceptRecording()}
+          talk={talk}
           onSubmit={submit}
           inputRef={inputRef}
           shellRef={shellRef}

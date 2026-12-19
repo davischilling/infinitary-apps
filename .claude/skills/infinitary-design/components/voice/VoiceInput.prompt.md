@@ -1,6 +1,6 @@
 The app's default state: one input at the foot of the stage.
 At one line it is a pill; as the draft grows it grows upward into a rounded rectangle and the stage lifts with it.
-Recording keeps the draft on screen and turns the foot row into abandon (left) / waveform / accept / submit (rightmost).
+Recording keeps the draft on screen and turns the foot row into abandon (left) / waveform / lit microphone (accept where there is no microphone button) / submit (rightmost).
 ```jsx
 <VoiceInput mode="idle" value={text} onChange={edit} onSubmit={go}/>
 <VoiceInput mode="recording" value={text} level={lvl} onAbandon={x} onAccept={ok} onSubmit={go}/>
@@ -19,6 +19,7 @@ No error color: an empty app is not a fault.
 The empty field is one line, so an input too narrow for a hint shows its shorter form, never a hint cut off mid-sentence.
 Each shorter form keeps what the empty box does not already say: "press/hold right ⌥ to talk", "give your first mate a task" and "transcribing"; "message your first mate" (dictation off) fits whole.
 A key whose name is longer than a Mac's glyph, such as Linux's right Ctrl, can overflow even the shorter form, so the voice hint has a shortest one: "hold right Ctrl to talk".
+Beside the microphone button the voice and first-run hints end on "type or talk", which fits the narrowest input where no key's name does.
 The first-run hint keeps its key the same way, before its frame: "give your first mate a task, or hold right Ctrl to talk".
 In a language whose frame is wider than the narrowest input, as German's is, the typed-only line "message your first mate" follows the frame.
 Every hint reads in the person's language, and each language's shortest form fits the narrowest input whole.
@@ -33,7 +34,11 @@ In the card overlay (`docs/card-overlay.md`) the same input hangs 12px under the
 
 Rows, top to bottom: the chip row (only when something is attached), the text, and the foot row (only when the draft is multi-line - it holds a line break, wraps, or carries a chip - or while recording).
 The foot row carries the key hint on the left (`--text-sm`, `--fg-3`, keys as `KeyCap` at the kbd style (`--text-sm`): "⏎ send · ⇧⏎ new line"; inside an open code block "in a code block ⏎ adds a line · ⌘⏎ sends"), then the count, then the send control on the right.
-The text keeps the send control's column clear at every height, so no line re-wraps when the control moves down to the foot row.
+The text keeps the send control's column clear at every height, and the microphone's before it, so no line re-wraps when they move down to the foot row.
+The microphone button (`talk`, Lucide's `mic`, "Start talking", the dictation key as its hint) stands before Call or Send on the one-line pill, and before the send control in the foot row; an empty pill evens both sides so the placeholder stays centered.
+It is drawn only while dictation is on and can run, the input is not held and no call is on.
+A click starts talking; the lit button ("Stop talking", `--accent` fill, `aria-pressed`) stops it and the words land at the caret, nothing sent.
+Focus follows the press to the lit button, and back to the field.
 
 The stage lifts: the input is pinned by its bottom, `--space-9` above the floor.
 Short windows: in a page shorter than 864 px (a 1280 × 720 window, or a larger size) the stage's air gives way in proportion - the input's foot down to `--space-3` above the floor, the gap between the top bar and the stack, and the gap between the pager and the last turn - so a card keeps the room it has in an 864 px page down to a 720 px one, and the input's foot never comes down past the notices hanging under it.
@@ -129,7 +134,7 @@ Trim it, or paste the long part so it goes as a file.”
 Screen readers hear the count at band changes.
 Recall and failed sends preserve file chips.
 
-Recording keeps the draft: the text stays, read-only and dimmed, and the foot row becomes abandon · waveform · accept · submit.
+Recording keeps the draft: the text stays, read-only and dimmed, and the foot row becomes abandon · waveform · lit microphone · submit, with accept in the microphone's place where there is no button.
 With an empty draft the text row folds away, so recording from an empty input is the one-row waveform pill.
 The transcript lands at the caret, with a space before it only when the character before is not already a space (or the start), and a space after it only when the next character is not a space or closing punctuation.
 Esc abandons and never clears a draft.

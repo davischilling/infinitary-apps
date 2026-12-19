@@ -96,6 +96,7 @@ As linhas e o tamanho aparecem no topo, com **Remover da mensagem**, e Esc fecha
 ### Falar em vez de digitar {#talk-instead-of-typing}
 
 Pressione ou segure a tecla de ditado para falar.
+Você também pode clicar no microfone da caixa de mensagem para começar a falar, e clicar de novo para parar.
 A dica na caixa de mensagem diz qual é: “digite, ou pressione/segure o ⌥ direito para falar”.
 No Linux e no Windows, a tecla é o Ctrl direito.
 O que você diz vira texto no seu próprio computador, e você pode editá-lo antes de enviar.

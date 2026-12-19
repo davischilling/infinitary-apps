@@ -7520,6 +7520,7 @@
 "shellPromptReturnToMessageShortest" = "%1$@ — написать";
 "shellPromptTranscribing" = "распознавание речи";
 "shellPromptTranscribingShort" = "распознавание";
+"shellPromptTypeOrTalk" = "текст или голос";
 "shellPromptVoice" = "введите текст или нажмите/удерживайте правый %1$@, чтобы говорить";
 "shellPromptVoiceShort" = "нажмите/удерживайте правый %1$@, чтобы говорить";
 "shellPromptVoiceShortest" = "правый %1$@ — говорить";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "Принять";
 "uiVoiceHint" = "введите текст или нажмите либо удерживайте правый ⌥, чтобы говорить";
 "uiVoiceImage" = "изображение";
+"uiVoiceKey" = "правый %1$@";
 "uiVoiceLevel" = "Текущая громкость голоса";
 "uiVoiceRemove" = "Убрать %1$@";
+"uiVoiceStart" = "Начать говорить";
+"uiVoiceStop" = "Закончить говорить";
 "uiVoiceSubmit" = "Отправить";
 "uiVoiceTaskPrompt" = "Сообщение для задачи";
 "updateAlreadyInstalling" = "Обновление уже устанавливается.";

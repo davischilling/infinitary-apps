@@ -7517,9 +7517,10 @@
 "shellPromptOnCall" = "sprechen oder tippen";
 "shellPromptReturnToMessage" = "drück %1$@, um eine Nachricht zu schreiben";
 "shellPromptReturnToMessageShort" = "drück %1$@ zum Schreiben";
-"shellPromptReturnToMessageShortest" = "%1$@ zum Schreiben";
+"shellPromptReturnToMessageShortest" = "%1$@: tippen";
 "shellPromptTranscribing" = "wandle um, was du gesagt hast";
 "shellPromptTranscribingShort" = "wandle um";
+"shellPromptTypeOrTalk" = "tippen, reden";
 "shellPromptVoice" = "tippen oder rechte %1$@ drücken/halten zum Sprechen";
 "shellPromptVoiceShort" = "rechte %1$@ drücken/halten zum Sprechen";
 "shellPromptVoiceShortest" = "halt rechte %1$@, sprich";
@@ -7891,8 +7892,11 @@
 "uiVoiceAccept" = "Übernehmen";
 "uiVoiceHint" = "tippen oder rechte ⌥ drücken/halten zum Sprechen";
 "uiVoiceImage" = "Bild";
+"uiVoiceKey" = "rechte %1$@";
 "uiVoiceLevel" = "Aktueller Sprachpegel";
 "uiVoiceRemove" = "%1$@ entfernen";
+"uiVoiceStart" = "Sprechen starten";
+"uiVoiceStop" = "Sprechen beenden";
 "uiVoiceSubmit" = "Senden";
 "uiVoiceTaskPrompt" = "Aufgabentext";
 "updateAlreadyInstalling" = "Das Update wird bereits installiert.";

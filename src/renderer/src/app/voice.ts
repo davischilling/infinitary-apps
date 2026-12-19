@@ -58,7 +58,11 @@ export type VoiceSlice = {
    * turned on in System Settings takes the line down (docs/composer.md).
    */
   recheckMicAccess: () => void;
-  startRecording: () => void;
+  /**
+   * `"main"` is the microphone button's press: the words go into the main
+   * message, never the field that holds focus.
+   */
+  startRecording: (into?: "main") => void;
   acceptRecording: (held?: boolean) => void;
   abandonRecording: () => void;
   /**
@@ -123,7 +127,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         set({ voiceNotice: line ? { kind: "mic", line } : null });
       });
     },
-    startRecording: () => {
+    startRecording: (into) => {
       const { view, recording, voiceSupported, voiceModelReady } = get();
       if (
         !get().dictation?.enabled ||
@@ -136,7 +140,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       // A held input ignores hold-to-talk too (docs/first-launch.md).
       if (mainInputHeld(get())) return;
       // The words go where the person is typing, and its lines draw there.
-      const voiceField = focusedDictationField();
+      const voiceField = into === "main" ? null : focusedDictationField();
       if (voiceModelReady !== true) {
         // First use: the model downloads once, with consent (section 8).
         if (get().voiceNotice?.kind !== "download") {

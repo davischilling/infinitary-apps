@@ -275,6 +275,22 @@ describe("a recording into the field that has focus", () => {
     });
   });
 
+  // The captain: "i want to click in the microphone to activate it and be able to talk".
+  // The button is the main message's, whatever field holds focus, and a click is a
+  // toggle: its stop keeps even the shortest clip.
+  it("records into the main message from the microphone button, and stops on the next click", async () => {
+    state().startRecording("main");
+    await settle();
+    expect(state()).toMatchObject({ recording: true, voiceField: null });
+    state().acceptRecording();
+    expect(voiceController.finish).toHaveBeenCalledWith(false);
+    transcribed.resolve("and the docs");
+    await settle();
+
+    expect(insert).not.toHaveBeenCalled();
+    expect(state()).toMatchObject({ recording: false, inputText: "Fix the build and the docs " });
+  });
+
   it("hands the words to the main message when the field leaves before they come back", async () => {
     state().startRecording();
     await settle();

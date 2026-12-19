@@ -7791,6 +7791,7 @@ shellPromptReturnToMessageShort	key
 shellPromptReturnToMessageShortest	key	
 shellPromptTranscribing		
 shellPromptTranscribingShort		
+shellPromptTypeOrTalk		
 shellPromptVoice	key	
 shellPromptVoiceShort	key	
 shellPromptVoiceShortest	key	
@@ -8173,8 +8174,11 @@ uiVoiceAbandon
 uiVoiceAccept		
 uiVoiceHint		
 uiVoiceImage		
+uiVoiceKey	key	
 uiVoiceLevel		
 uiVoiceRemove	name	
+uiVoiceStart		
+uiVoiceStop		
 uiVoiceSubmit		
 uiVoiceTaskPrompt		
 updateAlreadyInstalling		

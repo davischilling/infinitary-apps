@@ -9155,6 +9155,7 @@
     <string name="shellPromptReturnToMessageShortest">%1$s — написать</string>
     <string name="shellPromptTranscribing">распознавание речи</string>
     <string name="shellPromptTranscribingShort">распознавание</string>
+    <string name="shellPromptTypeOrTalk">текст или голос</string>
     <string name="shellPromptVoice">введите текст или нажмите/удерживайте правый %1$s, чтобы говорить</string>
     <string name="shellPromptVoiceShort">нажмите/удерживайте правый %1$s, чтобы говорить</string>
     <string name="shellPromptVoiceShortest">правый %1$s — говорить</string>
@@ -9592,8 +9593,11 @@
     <string name="uiVoiceAccept">Принять</string>
     <string name="uiVoiceHint">введите текст или нажмите либо удерживайте правый ⌥, чтобы говорить</string>
     <string name="uiVoiceImage">изображение</string>
+    <string name="uiVoiceKey">правый %1$s</string>
     <string name="uiVoiceLevel">Текущая громкость голоса</string>
     <string name="uiVoiceRemove">Убрать %1$s</string>
+    <string name="uiVoiceStart">Начать говорить</string>
+    <string name="uiVoiceStop">Закончить говорить</string>
     <string name="uiVoiceSubmit">Отправить</string>
     <string name="uiVoiceTaskPrompt">Сообщение для задачи</string>
     <string name="updateAlreadyInstalling">Обновление уже устанавливается.</string>

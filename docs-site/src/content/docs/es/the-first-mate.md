@@ -96,6 +96,7 @@ Arriba se ven sus líneas y su tamaño, junto a **Quitar del mensaje**, y Esc lo
 ### Hablar en lugar de escribir {#talk-instead-of-typing}
 
 Presiona o mantén presionada la tecla de dictado para hablar.
+También puedes hacer clic en el micrófono del cuadro de mensaje para empezar a hablar, y otra vez para parar.
 La indicación del cuadro de mensaje la nombra: «escribe, o presiona o mantén ⌥ derecha para hablar».
 En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.

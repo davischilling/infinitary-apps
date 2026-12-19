@@ -127,6 +127,7 @@
   "shellPromptReturnToMessageShortest": "{key} 키로 쓰기",
   "shellPromptTranscribing": "말한 내용을 받아쓰는 중",
   "shellPromptTranscribingShort": "받아쓰는 중",
+  "shellPromptTypeOrTalk": "입력 또는 말하기",
   "shellPromptVoice": "입력하거나, 오른쪽 {key} 키를 누르거나 누른 채로 말하기",
   "shellPromptVoiceShort": "오른쪽 {key} 키를 누르거나 누른 채로 말하기",
   "shellPromptVoiceShortest": "오른쪽 {key} 키 누른 채 말하기",

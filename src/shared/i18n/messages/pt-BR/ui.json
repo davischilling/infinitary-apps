@@ -190,8 +190,11 @@
   "uiVoiceAccept": "Aceitar",
   "uiVoiceHint": "digite, ou pressione/segure o ⌥ direito para falar",
   "uiVoiceImage": "imagem",
+  "uiVoiceKey": "{key} direito",
   "uiVoiceLevel": "Nível da voz ao vivo",
   "uiVoiceRemove": "Remover {name}",
+  "uiVoiceStart": "Começar a falar",
+  "uiVoiceStop": "Parar de falar",
   "uiVoiceSubmit": "Enviar",
   "uiVoiceTaskPrompt": "Pedido da tarefa"
 }

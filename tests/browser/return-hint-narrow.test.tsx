@@ -45,6 +45,12 @@ test("at the narrowest box, every language's return hint names Emacs's Ctrl+X m 
   const dock = document.querySelector<HTMLElement>("[data-prompt-dock]");
   await expect.poll(() => dock?.getBoundingClientRect().width).toBe(PROMPT_MIN_WIDTH);
 
+  // The microphone button takes its column of the box beside this hint.
+  useShellStore.setState({
+    voiceSupported: true,
+    dictation: { enabled: true, key: "ControlRight" },
+  });
+  await expect.poll(() => document.querySelector("[data-voice-mic]") !== null).toBe(true);
   const shown: { language: string; hint: string; width: number; room: number }[] = [];
   for (const language of CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag))) {
     const forms = inLanguage(language, () => [

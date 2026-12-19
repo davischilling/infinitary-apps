@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "click-to-talk",
+      "kind": "feature",
+      "area": "message-box",
+      "title": "Click the microphone to talk",
+      "body": "The message box has a microphone button. Click it to start talking and click it again to stop; your words land in the box for you to edit, and nothing is sent until you send it. The dictation key works as before.",
+      "picture": {
+        "dark": "click-to-talk-dark.webp",
+        "light": "click-to-talk-light.webp",
+        "alt": "The message box while talking: a draft, the voice waveform and a lit microphone button beside the send button."
+      },
+      "docsSite": [
+        "the-first-mate"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

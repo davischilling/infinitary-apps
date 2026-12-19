@@ -133,6 +133,7 @@
   "shellPromptReturnToMessageShortest": "{key} — написать",
   "shellPromptTranscribing": "распознавание речи",
   "shellPromptTranscribingShort": "распознавание",
+  "shellPromptTypeOrTalk": "текст или голос",
   "shellPromptVoice": "введите текст или нажмите/удерживайте правый {key}, чтобы говорить",
   "shellPromptVoiceShort": "нажмите/удерживайте правый {key}, чтобы говорить",
   "shellPromptVoiceShortest": "правый {key} — говорить",

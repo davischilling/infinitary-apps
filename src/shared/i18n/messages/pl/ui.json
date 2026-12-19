@@ -199,8 +199,11 @@
   "uiVoiceAccept": "Zaakceptuj",
   "uiVoiceHint": "pisz albo naciśnij lub przytrzymaj prawy ⌥, żeby mówić",
   "uiVoiceImage": "obraz",
+  "uiVoiceKey": "prawy {key}",
   "uiVoiceLevel": "Bieżący poziom głosu",
   "uiVoiceRemove": "Usuń {name}",
+  "uiVoiceStart": "Zacznij mówić",
+  "uiVoiceStop": "Przestań mówić",
   "uiVoiceSubmit": "Wyślij",
   "uiVoiceTaskPrompt": "Wiadomość dla zadania"
 }
