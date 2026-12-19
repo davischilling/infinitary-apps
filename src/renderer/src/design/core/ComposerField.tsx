@@ -350,6 +350,8 @@ export function ComposerField({
   const measured = useRef("");
   const metrics = useRef<{
     width: number;
+    /** The host's padding, which it changes with no change of width. */
+    padding: string;
     line: number;
     padX: number;
     padY: number;
@@ -360,11 +362,12 @@ export function ComposerField({
     if (!field) return;
     const width = field.clientWidth;
     let cached = metrics.current;
-    if (!cached || cached.width !== width) {
+    if (!cached || cached.width !== width || cached.padding !== field.style.padding) {
       const style = getComputedStyle(field);
       const line = Number.parseFloat(style.lineHeight);
       cached = {
         width,
+        padding: field.style.padding,
         line,
         padX: Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight),
         padY: Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom),

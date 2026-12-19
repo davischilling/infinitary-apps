@@ -19,7 +19,7 @@ No error color: an empty app is not a fault.
 The empty field is one line, so an input too narrow for a hint shows its shorter form, never a hint cut off mid-sentence.
 Each shorter form keeps what the empty box does not already say: "press/hold right ⌥ to talk", "give your first mate a task" and "transcribing"; "message your first mate" (dictation off) fits whole.
 A key whose name is longer than a Mac's glyph, such as Linux's right Ctrl, can overflow even the shorter form, so the voice hint has a shortest one: "hold right Ctrl to talk".
-Beside the microphone button the voice and first-run hints end on "type or talk", which fits the narrowest input where no key's name does.
+Beside the microphone button the voice hint ends on "type or talk", which fits the narrowest input where no key's name does.
 The first-run hint keeps its key the same way, before its frame: "give your first mate a task, or hold right Ctrl to talk".
 In a language whose frame is wider than the narrowest input, as German's is, the typed-only line "message your first mate" follows the frame.
 Every hint reads in the person's language, and each language's shortest form fits the narrowest input whole.
@@ -36,7 +36,7 @@ Rows, top to bottom: the chip row (only when something is attached), the text, a
 The foot row carries the key hint on the left (`--text-sm`, `--fg-3`, keys as `KeyCap` at the kbd style (`--text-sm`): "⏎ send · ⇧⏎ new line"; inside an open code block "in a code block ⏎ adds a line · ⌘⏎ sends"), then the count, then the send control on the right.
 The text keeps the send control's column clear at every height, and the microphone's before it, so no line re-wraps when they move down to the foot row.
 The microphone button (`talk`, Lucide's `mic`, "Start talking", the dictation key as its hint) stands before Call or Send on the one-line pill, and before the send control in the foot row; an empty pill evens both sides so the placeholder stays centered.
-It is drawn only while dictation is on and can run, the input is not held and no call is on.
+It is drawn only while dictation is on and can run, the input is not held and no call is on; an empty box showing the first-run hint leaves it out, since that hint needs the whole line.
 A click starts talking; the lit button ("Stop talking", `--accent` fill, `aria-pressed`) stops it and the words land at the caret, nothing sent.
 Focus follows the press to the lit button, and back to the field.
 

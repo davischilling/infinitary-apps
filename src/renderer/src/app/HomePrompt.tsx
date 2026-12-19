@@ -107,12 +107,7 @@ export function inputPlaceholder(input: {
     const frame = [m.shellPromptFirstTask(), ...typeOnly];
     return noVoice
       ? frame
-      : [
-          m.shellPromptFirstTaskVoice({ key }),
-          m.shellPromptFirstTaskVoiceShort({ key }),
-          ...frame,
-          ...beside,
-        ];
+      : [m.shellPromptFirstTaskVoice({ key }), m.shellPromptFirstTaskVoiceShort({ key }), ...frame];
   }
   return noVoice
     ? typeOnly
@@ -215,9 +210,12 @@ export const HomePrompt = memo(function HomePrompt() {
   }, [lane]);
 
   // The microphone button stands only where a click would record: a call
-  // gives the dictation key to mute, and a held input takes no words.
+  // gives the dictation key to mute, and a held input takes no words. The
+  // empty box of a first run leaves it out, since the first-run hint names the
+  // talking key and fills the line the button would take.
+  const firstRunHintShows = inputText === "" && firstRun !== null && isFirstRunHint(firstRun);
   const talk =
-    dictation?.enabled && voiceSupported === true && !held && !onCall
+    dictation?.enabled && voiceSupported === true && !held && !onCall && !firstRunHintShows
       ? { onStart: () => startRecording("main"), keys: dictationKeyFace(dictation.key) }
       : undefined;
 

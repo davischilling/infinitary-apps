@@ -384,9 +384,9 @@ Click the key and press right ⌥, right ⌘ or right ⌃ (right Alt, right Supe
 The hint follows the saved key.
 A tap of the key starts talking and the next press stops it; a hold talks until it is released (`followDictationKey`, `src/renderer/src/app/dictationKey.ts`).
 The microphone button beside the main message does the same as a tap, by click: it starts talking into the main message, whatever holds focus, and the lit button stops it (`MicButton`, `src/renderer/src/design/voice/CallControls.tsx`).
-The button is there only while dictation is on, speech can run on this computer, the input is not held and no call is on.
+The button is there only while dictation is on, speech can run on this computer, the input is not held and no call is on, and an empty box showing the first-run hint leaves it out.
 It stands before Call or Send, and while talking it takes the accept check's place; its stop keeps even the shortest clip, the window losing focus leaves it talking, and a press of the dictation key stops it too.
-It takes a column of the box, so the voice and first-run hints end on "type or talk" beside it, and a narrow empty box stops evening its sides to give the hint that room.
+It takes a column of the box, so the voice hint ends on "type or talk" beside it, and a narrow empty box stops evening its sides to give the hint that room.
 It is a Tab stop, Enter and Space press it, and it has no window command: the dictation key is the keyboard's way.
 Right ⌥ starts talking the moment it goes down.
 Right ⌘ and right ⌃ also hold shortcuts, so their press starts nothing until it is a tap, released within a quarter of a second, or a hold, held that long on its own.
