@@ -24,17 +24,16 @@ import {
   taskBrowserReturnSchema,
   taskBrowserSizeSchema,
 } from "../taskBrowser";
-import { taskBoardReadSchema, taskBoardSchema, taskDetailSchema, taskViewSchema } from "../tasks";
+import {
+  TASK_KEYS_PER_READ,
+  taskBoardReadSchema,
+  taskBoardSchema,
+  taskDetailSchema,
+  taskViewSchema,
+} from "../tasks";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** The feed, the crew's counts, the task board and records, and a task's browser. */
-/**
- * How many keys one exact-key lookup carries (`inf:tasks:keys`): a bound on
- * the request's size, well above the keys a window draws at once; a window
- * with more sends several.
- */
-export const TASK_KEYS_PER_READ = 500;
-
 export const taskChannels = {
   // `{ panel: true }` reads it as a panel or a card is handed it, each
   // Claude sign-in email written as its account's name (`panel-read-names.md`).
