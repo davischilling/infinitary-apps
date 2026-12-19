@@ -109,8 +109,11 @@ class PanelFilesJourney : TalkJourney() {
         requireVisible(By.res("panel-card-phone-reports-shelf"), "the shelf card on Home", 20_000)
         requireWordsOnPage("Show $name", "The shelf card draws its Show", 60_000)
         // Android makes the window again for a new appearance, which ends a read in progress, so both are taken first.
-        appearances("panel-card-file", By.res("panel-card-phone-reports-shelf"), "the shelf card")
-        requireWordsOnPage("Show $name", "The shelf card draws its Show again", 60_000)
+        for (round in 1..6) {
+            android.util.Log.i("DiagPanel", "journey round $round")
+            appearances("panel-card-file", By.res("panel-card-phone-reports-shelf"), "the shelf card")
+            requireWordsOnPage("Show $name", "The shelf card draws its Show again, round $round", 60_000)
+        }
         home("hold-card-action", body = """{"channel":"inf:plugins:kept-file","from":1048576}""")
         pressPage("Show $name")
         home("card-action-held")

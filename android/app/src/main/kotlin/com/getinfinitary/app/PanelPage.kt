@@ -88,8 +88,10 @@ class PanelPage(
         data object Unresponsive : Stand()
     }
 
-    var stand by mutableStateOf<Stand>(Stand.Loading)
-        private set
+    var stand: Stand
+        get() = standState
+        private set(value) { android.util.Log.i("DiagPanel", "${panel.id}/${card?.id} stand=$value gen=$generation"); standState = value }
+    private var standState by mutableStateOf<Stand>(Stand.Loading)
     /** The height its content asks for, in dp; a fill panel takes the column's room instead. */
     var contentHeight by mutableIntStateOf(48)
         private set
@@ -233,6 +235,7 @@ class PanelPage(
 
     /** Its page stopped answering or its render process ended: the first stop after a start mounts it again on its own. */
     private fun stopped() {
+        android.util.Log.i("DiagPanel", "${panel.id}/${card?.id} stopped reloaded=$reloaded")
         if (reloaded) { stand = Stand.Unresponsive; return }
         reloaded = true
         remount()
@@ -400,12 +403,13 @@ class PanelPage(
             }
             "height", "drawn" -> {
                 contentHeight = (payload["height"].numeric ?: 1.0).coerceIn(1.0, 20_000.0).toInt()
+                android.util.Log.i("DiagPanel", "${panel.id}/${card?.id} ${payload["type"].text} height=$contentHeight")
                 answer(null)
             }
             "shown" -> { said = payload["shown"] == JsonPrimitive(true); answer(null) }
             // The page goes after its answer, never inside WebView's own call.
             "unresponsive" -> { answer(null); main.post { if (view === web) stopped() } }
-            "steady" -> { reloaded = false; answer(null) }
+            "steady" -> { android.util.Log.i("DiagPanel", "${panel.id}/${card?.id} steady"); reloaded = false; answer(null) }
             "cards" -> {
                 val cards = onCards ?: return answer(null, PhoneMessages.`phonePanelWebCannotDo`())
                 try { answer(cards(payload ?: JsonNull)) } catch (error: PhoneError.Refused) { answer(null, error.reason) }

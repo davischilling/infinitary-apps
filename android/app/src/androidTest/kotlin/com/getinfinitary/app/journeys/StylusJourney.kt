@@ -53,6 +53,8 @@ class StylusJourney {
         assertTrue("At first the message box sits under the card", boxTop() > cardTop())
         assertTrue("Before a stylus, Appearance has no stylus switch", !switchShown())
 
+        for (round in 1..10) {
+        android.util.Log.i("DiagStylus", "journey round $round")
         // A stylus held over the window moves the box to the top of Home's column, above the card.
         hover(window().center.x, window().center.y)
         waitFor("a stylus moves the message box above the card") { boxTop() < cardTop() }
@@ -65,6 +67,7 @@ class StylusJourney {
         endWriting()
         val reply = hasTestTag("card-reply") and hasAnyAncestor(photo)
         compose.onNode(reply).performScrollTo()
+        android.util.Log.i("DiagStylus", "journey round $round reply stroke")
         stroke(bounds(reply))
         waitFor("a stylus stroke takes the card's reply") { focused(reply) }
         assertTrue("Written in by a stylus, the box stays at the top", boxTop() < cardTop())
@@ -74,6 +77,13 @@ class StylusJourney {
         // A finger on the message box puts it back at the foot.
         compose.onNodeWithTag("message-input").performClick()
         waitFor("a finger puts the message box back under the card") { boxTop() > cardTop() }
+        waitFor("diag: keyboard for the finger") { keyboardShown() }
+        key(KeyEvent.KEYCODE_K, KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON)
+        waitFor("diag: keyboard down") { !keyboardShown() }
+        waitFor("diag: no field focused") { !focused(hasTestTag("message-input")) }
+
+        }
+        if (System.currentTimeMillis() > 0) throw AssertionError("diag: every round passed")
 
         // The steer box of the sample's started task, in its record's Crewmate tab.
         key(KeyEvent.KEYCODE_2, KeyEvent.META_CTRL_ON)

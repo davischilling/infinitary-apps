@@ -1,6 +1,7 @@
 package com.getinfinitary.app
 
 import android.os.SystemClock
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -78,6 +79,7 @@ class PhoneStylus(private val saw: () -> Unit = {}) {
     /** A press came down, or a stylus hovered; read after every field under it heard it. */
     internal fun pointer(id: PointerId, stylus: Boolean, down: Boolean) {
         if (down) lastDown = stylus to SystemClock.uptimeMillis()
+        Log.i("DiagStylus", "pointer stylus=$stylus down=$down onField=${onField == id} top=${placement.top}")
         if (!stylus) return
         saw()
         placement.stylus(onField = down && onField == id)
@@ -97,9 +99,12 @@ class PhoneStylus(private val saw: () -> Unit = {}) {
             // The stylus gives a field focus once its stroke has moved, well within a second of its touch.
             val last = lastDown
             val byStylus = last != null && last.first && SystemClock.uptimeMillis() - last.second < FOCUS_WINDOW_MS
+            Log.i("DiagStylus", "field focused byStylus=$byStylus last=$last now=${SystemClock.uptimeMillis()} count=$fieldsFocused", Throwable("focus"))
             placement.focused(if (byStylus) PhoneStylusPlacement.Input.Stylus else PhoneStylusPlacement.Input.Other)
         } else if (fieldsFocused == 0) placement.unfocused()
+        if (!focused) Log.i("DiagStylus", "field unfocused count=$fieldsFocused", Throwable("unfocus"))
         top = placement.top
+        Log.i("DiagStylus", "top=$top")
     }
 
     private companion object {
