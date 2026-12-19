@@ -20,7 +20,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
 import java.io.File
 import com.getinfinitary.app.MainActivity
 import org.junit.Assert.assertEquals
@@ -46,6 +48,8 @@ class StylusJourney {
 
     private val instrumentation: Instrumentation = InstrumentationRegistry.getInstrumentation()
     private val photo = hasTestTag("card-sample-photo")
+    /** Whether this run closed Gboard's stylus lesson (`closeStylusLesson`). */
+    private var lessonClosed = false
 
     @Test fun aStylusMovesTheMessageBoxAndWrites() {
         compose.onNodeWithTag("open-sample").performClick()
@@ -233,7 +237,31 @@ class StylusJourney {
         }
         inject(stylusEvent(start, start + (STROKE_STEPS + 1) * 16L, MotionEvent.ACTION_UP, from + field.width * 0.3f, y))
         compose.waitForIdle()
+        closeStylusLesson()
     }
+
+    /**
+     * A stroke the keyboard never took for handwriting reaches its field as a stylus tap, which happens now and then on a
+     * busy emulator. The first such tap on a device has Gboard open its own stylus lesson, "Try out your stylus", over the
+     * app, a window whose own text field then takes every key, so Ctrl+Shift+K never reaches the app. A stroke ends in one
+     * of the two: the keyboard's handwriting session, which takes the handwriting window's SPY flag away
+     * (`handwritingWindowFlags`), or the lesson, which shows a second or two later and is closed with its Cancel. Gboard
+     * shows the lesson once a device, so once it was closed a stroke taken as a tap ends with the keyboard up alone.
+     */
+    private fun closeStylusLesson() {
+        waitFor("the stroke to start a handwriting session or Gboard's stylus lesson to show") {
+            handwritingWindowFlags()?.contains("SPY") == false || stylusLessonCancel() != null || (lessonClosed && keyboardShown())
+        }
+        stylusLessonCancel()?.let { cancel ->
+            cancel.click()
+            waitFor("Gboard's stylus lesson closes") { stylusLessonCancel() == null }
+            lessonClosed = true
+        }
+    }
+
+    /** The Cancel of Gboard's stylus lesson, the one Gboard window that names a dialog's close button, or null. */
+    private fun stylusLessonCancel(): UiObject2? =
+        UiDevice.getInstance(instrumentation).findObject(By.pkg(GBOARD).res("android:id/closeButton"))
 
     private fun stylusEvent(down: Long, at: Long, action: Int, x: Float, y: Float): MotionEvent {
         val properties = arrayOf(MotionEvent.PointerProperties().apply { id = 0; toolType = MotionEvent.TOOL_TYPE_STYLUS })
@@ -277,5 +305,6 @@ class StylusJourney {
         const val STROKE_STEPS = 8
         /** The name Android gives the handwriting window on the default display. */
         const val HANDWRITING_WINDOW = "stylus-handwriting-event-receiver-0"
+        const val GBOARD = "com.google.android.inputmethod.latin"
     }
 }
