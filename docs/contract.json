@@ -1977,6 +1977,10 @@
                     "label": {
                       "type": "string"
                     },
+                    "spoken": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "sent": {
                       "type": "object",
                       "properties": {
@@ -2207,6 +2211,10 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "spoken": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "reply": {
                       "anyOf": [
@@ -39450,7 +39458,10 @@
                     },
                     "through": {
                       "type": "string",
-                      "const": "command"
+                      "enum": [
+                        "command",
+                        "voice"
+                      ]
                     },
                     "sent": {
                       "type": "object",
@@ -40282,7 +40293,10 @@
                 },
                 "through": {
                   "type": "string",
-                  "const": "command"
+                  "enum": [
+                    "command",
+                    "voice"
+                  ]
                 },
                 "sent": {
                   "type": "object",
@@ -43599,7 +43613,10 @@
                     },
                     "through": {
                       "type": "string",
-                      "const": "command"
+                      "enum": [
+                        "command",
+                        "voice"
+                      ]
                     },
                     "sent": {
                       "type": "object",
@@ -45543,7 +45560,10 @@
                 },
                 "through": {
                   "type": "string",
-                  "const": "command"
+                  "enum": [
+                    "command",
+                    "voice"
+                  ]
                 },
                 "sent": {
                   "type": "object",
@@ -46753,7 +46773,10 @@
                 },
                 "through": {
                   "type": "string",
-                  "const": "command"
+                  "enum": [
+                    "command",
+                    "voice"
+                  ]
                 },
                 "sent": {
                   "type": "object",
@@ -137404,7 +137427,10 @@
                       },
                       "through": {
                         "type": "string",
-                        "const": "command"
+                        "enum": [
+                          "command",
+                          "voice"
+                        ]
                       },
                       "sent": {
                         "type": "object",
@@ -174748,7 +174774,10 @@
                 },
                 "through": {
                   "type": "string",
-                  "const": "command"
+                  "enum": [
+                    "command",
+                    "voice"
+                  ]
                 },
                 "sent": {
                   "type": "object",
