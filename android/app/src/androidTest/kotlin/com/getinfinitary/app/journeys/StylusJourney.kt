@@ -243,6 +243,11 @@ class StylusJourney {
         }
         inject(stylusEvent(start, start + (STROKE_STEPS + 1) * 16L, MotionEvent.ACTION_UP, from + field.width * 0.3f, y))
         compose.waitForIdle()
+        android.util.Log.i("DiagStylus", "stroke injected down=$start done=${SystemClock.uptimeMillis()}")
+        Thread.sleep(1_500)
+        UiDevice.getInstance(instrumentation).findObjects(androidx.test.uiautomator.By.pkg("com.google.android.inputmethod.latin")).forEach {
+            android.util.Log.i("DiagStylus", "gboard node ${it.className} res=${it.resourceName} text=${it.text} desc=${it.contentDescription} at=${it.visibleBounds}")
+        }
     }
 
     private fun stylusEvent(down: Long, at: Long, action: Int, x: Float, y: Float): MotionEvent {

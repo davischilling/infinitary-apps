@@ -179,8 +179,9 @@ class PanelFilesJourney : TalkJourney() {
     }
 
     private fun kill() {
+        val activity = resumedActivity()
         instrumentation.runOnMainSync {
-            val root = resumedActivity()?.window?.decorView ?: return@runOnMainSync
+            val root = activity?.window?.decorView ?: return@runOnMainSync
             fun walk(v: android.view.View) {
                 if (v is android.webkit.WebView && android.os.Build.VERSION.SDK_INT >= 29) { val r = v.webViewRenderProcess; android.util.Log.i("DiagPanel", "kill renderer of $v: ${r?.terminate()}") }
                 if (v is android.view.ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))

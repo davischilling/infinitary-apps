@@ -151,6 +151,7 @@ internal fun Modifier.stylusField(stylus: PhoneStylus?): Modifier = if (stylus =
         awaitPointerEventScope {
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
+                event.changes.forEach { android.util.Log.i("DiagStylus", "field event ${event.type} ${it.type} pressed=${it.pressed} at=${it.uptimeMillis} now=${android.os.SystemClock.uptimeMillis()} pos=${it.position}") }
                 event.changes.firstOrNull { it.changedToDownIgnoreConsumed() && it.type.isStylus() }?.let { stylus.downOnField(it.id) }
             }
         }
