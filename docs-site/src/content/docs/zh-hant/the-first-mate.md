@@ -13,7 +13,7 @@ source:
   "#add-pictures-and-files":
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "f32cbed8b0513a5a"
   "#call-your-first-mate":
     "31c77a2810282e93"
   "#answer-it-on-a-card":

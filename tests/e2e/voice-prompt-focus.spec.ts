@@ -4,6 +4,7 @@ import { DICTATION_KEY, hintOnThisComputer, holdPastTheHold } from "./dictation"
 import { launchApp } from "./launch";
 import { latestServedTurn } from "./providerRequest";
 import { provideSpeech, waitForSpeechCapture } from "./speech";
+import { pressKey } from "./windowKeys";
 
 // The stand-in voice helper answers these words (launchApp's `voiceTranscript`),
 // and `provideSpeech` supplies the PCM it hears.
@@ -131,8 +132,7 @@ test("a click on the microphone starts talking, the lit one stops it, and nothin
     await expect(input).toBeFocused();
 
     // From the keyboard: Enter starts, Escape drops it and keeps the draft.
-    await start.focus();
-    await page.keyboard.press("Enter");
+    await pressKey(start, "Enter");
     await expect(stop).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(stop).toHaveCount(0);

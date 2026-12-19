@@ -237661,9 +237661,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `${key} للكتابة`;
       case "de":
-        return `${key} zum Schreiben`;
+        return `${key}: tippen`;
       case "es":
-        return `${key} para escribir`;
+        return `${key}: escribir`;
       case "fr":
         return `${key} pour écrire`;
       case "ja":
@@ -237673,7 +237673,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `${key} – pisz`;
       case "pt-BR":
-        return `${key} para escrever`;
+        return `${key}: escrever`;
       case "ru":
         return `${key} — написать`;
       case "vi":
@@ -237754,6 +237754,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮transcribing‬`;
     }
     return `transcribing`;
+  }
+  function shellPromptTypeOrTalk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب أو تحدث`;
+      case "de":
+        return `tippen, reden`;
+      case "es":
+        return `escribe o habla`;
+      case "fr":
+        return `tapez ou parlez`;
+      case "ja":
+        return `入力か会話`;
+      case "ko":
+        return `입력 또는 말하기`;
+      case "pl":
+        return `pisz lub mów`;
+      case "pt-BR":
+        return `digite ou fale`;
+      case "ru":
+        return `текст или голос`;
+      case "vi":
+        return `gõ hoặc nói`;
+      case "zh-Hans":
+        return `打字或说话`;
+      case "zh-Hant":
+        return `打字或說話`;
+      case "en-XA":
+        return `[ţýþé öŕ ţáļķ ~~~~]`;
+      case "ar-XB":
+        return `‮type or talk‬`;
+    }
+    return `type or talk`;
   }
   function shellPromptVoice(input2) {
     const key = input2.key;
@@ -251485,6 +251518,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `image`;
   }
+  function uiVoiceKey(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key} الأيمن`;
+      case "de":
+        return `rechte ${key}`;
+      case "es":
+        return `${key} derecha`;
+      case "fr":
+        return `${key} droite`;
+      case "ja":
+        return `右 ${key}`;
+      case "ko":
+        return `오른쪽 ${key}`;
+      case "pl":
+        return `prawy ${key}`;
+      case "pt-BR":
+        return `${key} direito`;
+      case "ru":
+        return `правый ${key}`;
+      case "vi":
+        return `${key} phải`;
+      case "zh-Hans":
+        return `右侧 ${key}`;
+      case "zh-Hant":
+        return `右側 ${key}`;
+      case "en-XA":
+        return `[ŕîĝĥţ ${key} ~~]`;
+      case "ar-XB":
+        return `‮right ‬${key}`;
+    }
+    return `right ${key}`;
+  }
   function uiVoiceLevel() {
     switch (currentLanguage()) {
       case "ar":
@@ -251551,6 +251618,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Remove ‬${name}`;
     }
     return `Remove ${name}`;
+  }
+  function uiVoiceStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ التحدث`;
+      case "de":
+        return `Sprechen starten`;
+      case "es":
+        return `Empezar a hablar`;
+      case "fr":
+        return `Commencer à parler`;
+      case "ja":
+        return `話し始める`;
+      case "ko":
+        return `말하기 시작`;
+      case "pl":
+        return `Zacznij mówić`;
+      case "pt-BR":
+        return `Começar a falar`;
+      case "ru":
+        return `Начать говорить`;
+      case "vi":
+        return `Bắt đầu nói`;
+      case "zh-Hans":
+        return `开始说话`;
+      case "zh-Hant":
+        return `開始說話`;
+      case "en-XA":
+        return `[Šţáŕţ ţáļķîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮Start talking‬`;
+    }
+    return `Start talking`;
+  }
+  function uiVoiceStop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف التحدث`;
+      case "de":
+        return `Sprechen beenden`;
+      case "es":
+        return `Dejar de hablar`;
+      case "fr":
+        return `Arrêter de parler`;
+      case "ja":
+        return `話し終える`;
+      case "ko":
+        return `말하기 중지`;
+      case "pl":
+        return `Przestań mówić`;
+      case "pt-BR":
+        return `Parar de falar`;
+      case "ru":
+        return `Закончить говорить`;
+      case "vi":
+        return `Dừng nói`;
+      case "zh-Hans":
+        return `停止说话`;
+      case "zh-Hant":
+        return `停止說話`;
+      case "en-XA":
+        return `[Šţöþ ţáļķîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Stop talking‬`;
+    }
+    return `Stop talking`;
   }
   function uiVoiceSubmit() {
     switch (currentLanguage()) {
@@ -264487,6 +264620,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellPromptReturnToMessageShortest,
     shellPromptTranscribing,
     shellPromptTranscribingShort,
+    shellPromptTypeOrTalk,
     shellPromptVoice,
     shellPromptVoiceShort,
     shellPromptVoiceShortest,
@@ -264869,8 +265003,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiVoiceAccept,
     uiVoiceHint,
     uiVoiceImage,
+    uiVoiceKey,
     uiVoiceLevel,
     uiVoiceRemove,
+    uiVoiceStart,
+    uiVoiceStop,
     uiVoiceSubmit,
     uiVoiceTaskPrompt,
     updateAlreadyInstalling,
@@ -271467,6 +271604,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellPromptReturnToMessageShortest": ["key"],
     "shellPromptTranscribing": [],
     "shellPromptTranscribingShort": [],
+    "shellPromptTypeOrTalk": [],
     "shellPromptVoice": ["key"],
     "shellPromptVoiceShort": ["key"],
     "shellPromptVoiceShortest": ["key"],
@@ -271849,8 +271987,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiVoiceAccept": [],
     "uiVoiceHint": [],
     "uiVoiceImage": [],
+    "uiVoiceKey": ["key"],
     "uiVoiceLevel": [],
     "uiVoiceRemove": ["name"],
+    "uiVoiceStart": [],
+    "uiVoiceStop": [],
     "uiVoiceSubmit": [],
     "uiVoiceTaskPrompt": [],
     "updateAlreadyInstalling": [],
