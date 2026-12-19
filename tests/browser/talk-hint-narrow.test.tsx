@@ -61,6 +61,24 @@ test("at the narrowest box, every language's talking hint fits beside the microp
     shown.push({ language, hint: hint(), ...measured() });
   }
   expect(shown.filter(({ width, room }) => width > room)).toEqual([]);
+
+  // An empty box this wide is padded more than a typed one, so emptying it fits
+  // the hint again, though neither its width nor its words' language changed.
+  useShellStore.setState({ transcribing: false });
+  await page.viewport(440 + 2 * space, 800);
+  await expect
+    .poll(() => document.querySelector("[data-prompt-dock]")?.getBoundingClientRect().width)
+    .toBe(440);
+  const emptied: typeof shown = [];
+  for (const language of CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag))) {
+    useShellStore.setState({ inputText: "typed", language });
+    await expect.poll(() => document.documentElement.lang).toBe(language);
+    useShellStore.setState({ inputText: "" });
+    await expect.poll(() => messageBox()?.value).toBe("");
+    await new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted)));
+    emptied.push({ language, hint: hint(), ...measured() });
+  }
+  expect(emptied.filter(({ width, room }) => width > room)).toEqual([]);
 });
 
 function hint(): string {
