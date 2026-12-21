@@ -25,8 +25,15 @@
  * one no account serves: the first launch then never records its stage
  * greeting. Pi reads such keys from `<NAME>_API_KEY` variables, two tokens
  * (`HF_TOKEN`, `COPILOT_GITHUB_TOKEN`) and Vertex's
- * `GOOGLE_APPLICATION_CREDENTIALS`; Amazon Bedrock's `AWS_*` stay with
- * `withoutAwsEnvironment` (`src/shared/awsEnvironment.ts`).
+ * `GOOGLE_APPLICATION_CREDENTIALS`. Vertex also falls back to gcloud's
+ * default credentials in the home folder once a project and
+ * `GOOGLE_CLOUD_LOCATION` are set, and a unit run or an installed-app launch
+ * keeps the real home, so the location goes too. Amazon Bedrock's `AWS_*`
+ * stay with `withoutAwsEnvironment` (`src/shared/awsEnvironment.ts`).
+ *
+ * Windows looks environment names up whatever their case, so a shell's
+ * `Gemini_Api_Key` reaches Pi as `GEMINI_API_KEY` there; names are matched
+ * in upper case on every platform.
  */
 const COMMIT_NAME_VARIABLES = new Set([
   "GIT_AUTHOR_NAME",
@@ -48,31 +55,38 @@ const PROVIDER_KEY_VARIABLES = new Set([
   "HF_TOKEN",
   "COPILOT_GITHUB_TOKEN",
   "GOOGLE_APPLICATION_CREDENTIALS",
+  "GOOGLE_CLOUD_LOCATION",
 ]);
 
-function fromRunnerSession(name: string): boolean {
+type ProviderKeys = { providerKeys?: "drop" | "keep" };
+
+function fromRunnerSession(name: string, { providerKeys = "drop" }: ProviderKeys): boolean {
+  const key = name.toUpperCase();
   return (
-    name === "AI_AGENT" ||
-    name.startsWith("CLAUDE") ||
-    name.startsWith("ANTHROPIC_") ||
-    name.endsWith("_API_KEY") ||
-    PROVIDER_KEY_VARIABLES.has(name) ||
-    COMMIT_NAME_VARIABLES.has(name) ||
-    APP_GIT_VARIABLES.has(name)
+    key === "AI_AGENT" ||
+    key.startsWith("CLAUDE") ||
+    key.startsWith("ANTHROPIC_") ||
+    (providerKeys === "drop" && (key.endsWith("_API_KEY") || PROVIDER_KEY_VARIABLES.has(key))) ||
+    COMMIT_NAME_VARIABLES.has(key) ||
+    APP_GIT_VARIABLES.has(key)
   );
 }
 
 export function withoutRunnerSession(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return Object.fromEntries(Object.entries(env).filter(([name]) => !fromRunnerSession(name)));
+  return Object.fromEntries(Object.entries(env).filter(([name]) => !fromRunnerSession(name, {})));
 }
 
 /**
  * Drop the runner's session variables from this process. Each runner's
  * global setup calls it before any worker starts, so every worker, app and
- * client the run starts begins without them.
+ * client the run starts begins without them. A live benchmark attempt keeps
+ * the provider keys, since it runs on the person's own providers.
  */
-export function leaveRunnerSession(env: NodeJS.ProcessEnv = process.env): void {
+export function leaveRunnerSession(
+  env: NodeJS.ProcessEnv = process.env,
+  options: ProviderKeys = {},
+): void {
   for (const name of Object.keys(env)) {
-    if (fromRunnerSession(name)) delete env[name];
+    if (fromRunnerSession(name, options)) delete env[name];
   }
 }
