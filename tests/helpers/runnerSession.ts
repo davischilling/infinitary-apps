@@ -79,8 +79,10 @@ export function withoutRunnerSession(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv 
 /**
  * Drop the runner's session variables from this process. Each runner's
  * global setup calls it before any worker starts, so every worker, app and
- * client the run starts begins without them. A live benchmark attempt keeps
- * the provider keys, since it runs on the person's own providers.
+ * client the run starts begins without them. A live benchmark attempt
+ * (`scripts/bench/attempt.ts`) keeps the provider keys: it enforces its own
+ * credential policy (`assertLiveEnvironment`) before it leaves the session,
+ * so the test-only filtering stays out of it.
  */
 export function leaveRunnerSession(
   env: NodeJS.ProcessEnv = process.env,

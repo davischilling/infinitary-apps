@@ -30,17 +30,17 @@ const session = {
 const shell = { ...kept, ...providerKeys, ...session };
 
 describe("a test run started from a shell that holds model provider keys", () => {
-  it("builds an app's environment with none of them, whatever their case", () => {
+  it("builds a new environment without them, whatever their case", () => {
     expect(withoutRunnerSession(shell)).toEqual(kept);
   });
 
-  it("drops them from the runner itself before any worker starts", () => {
+  it("deletes them in place from the environment it is given", () => {
     const env: NodeJS.ProcessEnv = { ...shell };
     leaveRunnerSession(env);
     expect(env).toEqual(kept);
   });
 
-  it("leaves them to a live benchmark attempt, which drops only the session", () => {
+  it("keeps them in keep mode, deleting only the session's variables", () => {
     const env: NodeJS.ProcessEnv = { ...shell };
     leaveRunnerSession(env, { providerKeys: "keep" });
     expect(env).toEqual({ ...kept, ...providerKeys });
