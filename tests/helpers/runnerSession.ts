@@ -17,6 +17,16 @@
  * resets would read the shell's as well (#1148). An older app's shell
  * carries its askpass helper and sign-in folder instead. A test that wants
  * one names it in the environment it builds.
+ *
+ * A person's shell may also carry a model provider's key, such as
+ * `GEMINI_API_KEY` or `OPENAI_API_KEY`. Pi serves a built-in provider whose
+ * key it finds in the process environment, so the app under test would list
+ * that provider's models and the first mate's automatic pick could land on
+ * one no account serves: the first launch then never records its stage
+ * greeting. Pi reads such keys from `<NAME>_API_KEY` variables, two tokens
+ * (`HF_TOKEN`, `COPILOT_GITHUB_TOKEN`) and Vertex's
+ * `GOOGLE_APPLICATION_CREDENTIALS`; Amazon Bedrock's `AWS_*` stay with
+ * `withoutAwsEnvironment` (`src/shared/awsEnvironment.ts`).
  */
 const COMMIT_NAME_VARIABLES = new Set([
   "GIT_AUTHOR_NAME",
@@ -34,11 +44,19 @@ const APP_GIT_VARIABLES = new Set([
   "INFINITARY_GIT_SIGNIN_DIR",
 ]);
 
+const PROVIDER_KEY_VARIABLES = new Set([
+  "HF_TOKEN",
+  "COPILOT_GITHUB_TOKEN",
+  "GOOGLE_APPLICATION_CREDENTIALS",
+]);
+
 function fromRunnerSession(name: string): boolean {
   return (
     name === "AI_AGENT" ||
     name.startsWith("CLAUDE") ||
     name.startsWith("ANTHROPIC_") ||
+    name.endsWith("_API_KEY") ||
+    PROVIDER_KEY_VARIABLES.has(name) ||
     COMMIT_NAME_VARIABLES.has(name) ||
     APP_GIT_VARIABLES.has(name)
   );
